@@ -1,0 +1,15 @@
+item,value,note
+ratio_min,0.8409574134473414,worst deal-age 2023-1 at age 25; this deal's ratio stays low across consecutive ages (single-deal outlier)
+ratio_p05,0.900092735543852,SEVERE multiplier (5th percentile)
+ratio_p25,0.9634314688016135,DOWNSIDE multiplier (25th percentile)
+ratio_median,1.0,
+n_deal_age_observations,344.0,"ages 20-49, >= 5 deals per age, 18 deals"
+current_downside_multiplier,0.8,judgement; applied to each deal's OWN trailing rate
+current_severe_multiplier,0.8,judgement
+lag_months_total_downside_and_severe,2.0,judgement (recovery lag assumed 1 + 1 stress month); not identifiable from monthly data
+2024-1_current_rate_vs_median,1.028443714715595,2024-1 trailing-6M recovery rate / cross-deal median at age 34 (12 deals); x0.8 of the own rate = this ratio x 0.8
+2024-1_x0.8_stress_vs_median,0.822754971772476,what the current stress implies relative to the cross-deal median
+2024-5_current_rate_vs_median,1.1623735670551896,2024-5 trailing-6M recovery rate / cross-deal median at age 26 (16 deals); x0.8 of the own rate = this ratio x 0.8
+2024-5_x0.8_stress_vs_median,0.9298988536441517,what the current stress implies relative to the cross-deal median
+2025-1_current_rate_vs_median,1.1788520095314448,2025-1 trailing-6M recovery rate / cross-deal median at age 22 (17 deals); x0.8 of the own rate = this ratio x 0.8
+2025-1_x0.8_stress_vs_median,0.9430816076251558,what the current stress implies relative to the cross-deal median

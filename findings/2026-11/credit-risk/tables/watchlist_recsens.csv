@@ -1,0 +1,6 @@
+position,deal,cls,trigger,current,threshold,status,current_sens,threshold_sens,status_sens
+2,2025-1,Class E,breakeven_multiple,1.213937398241584,1.169059910393092,near,1.213962310186844,1.0976230641013027,near
+4,2024-5,Class C,breakeven_multiple,1.7229674469923626,1.1395433994326298,ok,1.7229674469923626,1.081437962003551,ok
+6,2024-1,Class D,breakeven_multiple,1.184297372180497,1.0811253455276162,ok,1.1862655299009894,1.0539426218438208,ok
+3,2025-1,Residual,residual_downside_pct_of_base,0.3241968924305103,0.3,near,0.5637797045382538,0.3,near
+7,2024-1,Residual,residual_downside_pct_of_base,0.0,0.3,breached,0.0,0.3,breached

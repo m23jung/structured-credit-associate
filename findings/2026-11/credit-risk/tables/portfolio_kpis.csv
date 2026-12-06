@@ -1,0 +1,8 @@
+kpi,value,nature
+balance_held_usd,85000000.0,reported
+open_positions,5.0,reported
+closed_positions,2.0,reported
+cash_this_period_usd,3823723.5399999996,reported
+cash_last6m_usd,46383510.89308084,reported
+cash_since_closing_usd,238927942.86770678,reported
+watchlist_positions,4.0,estimate

@@ -1,0 +1,8 @@
+position,deal,cls,call_current,call_recsens,changed,breached,near,note
+1,2025-1,Class A-3,closed,closed,False,0,0,repaid
+2,2025-1,Class E,watch,watch,False,0,1,no trigger status changes
+3,2025-1,Residual,watch,watch,False,0,2,no trigger status changes
+4,2024-5,Class C,hold,hold,False,0,0,no trigger status changes
+5,2024-2,Class B,closed,closed,False,0,0,repaid
+6,2024-1,Class D,watch,watch,False,1,0,no trigger status changes
+7,2024-1,Residual,reduce candidate,reduce candidate,False,3,1,no trigger status changes

@@ -1,0 +1,13 @@
+dimension,bucket,face_held,balance_held,cash_since_closing,positions,share_of_current_balance,share_of_face,nature
+deal,2024-1,25000000.0,25000000.0,39741756.62333333,2.0,0.29411764705882354,0.15151515151515152,reported (balances); note residuals carry no note balance
+deal,2024-2,30000000.0,0.0,32369941.64552824,1.0,0.0,0.18181818181818182,reported (balances); note residuals carry no note balance
+deal,2024-5,40000000.0,40000000.0,3943999.9999999986,1.0,0.47058823529411764,0.24242424242424243,reported (balances); note residuals carry no note balance
+deal,2025-1,70000000.0,20000000.0,162872244.5988452,3.0,0.23529411764705882,0.42424242424242425,reported (balances); note residuals carry no note balance
+vintage,2024,95000000.0,65000000.0,76055698.26886156,4.0,0.7647058823529411,0.5757575757575758,reported (balances); note residuals carry no note balance
+vintage,2025,70000000.0,20000000.0,162872244.5988452,3.0,0.23529411764705882,0.42424242424242425,reported (balances); note residuals carry no note balance
+class_seniority,Mezzanine/sub (B-E),115000000.0,85000000.0,43074263.86734151,4.0,1.0,0.696969696969697,reported (balances); note residuals carry no note balance
+class_seniority,Residual (equity),0.0,0.0,142930751.39000002,2.0,0.0,0.0,reported (balances); note residuals carry no note balance
+class_seniority,Senior (A),50000000.0,0.0,52922927.61036526,1.0,0.0,0.30303030303030304,reported (balances); note residuals carry no note balance
+issuer,Exeter Finance (EART),,,,,1.0,1.0,reported (balances); note residuals carry no note balance
+servicer,Exeter Finance,,,,,1.0,1.0,reported (balances); note residuals carry no note balance
+sector,Subprime auto ABS,,,,,1.0,1.0,reported (balances); note residuals carry no note balance

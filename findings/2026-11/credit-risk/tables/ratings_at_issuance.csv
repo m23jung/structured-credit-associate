@@ -1,0 +1,6 @@
+position,deal,cls,offered_publicly,moodys,fitch,moodys_conditional_note,ce_closing,ce_now,ce_build_x_closing,repaid,fitch_bucket,judgement_typical_multiple,post_issuance_actions,nature
+1,2025-1,Class A-3,True,Aaa (sf),AAAsf,,0.6246326289686881,,,True,AAA,4.0,not in data (no rating-action source),reported; typical multiple = judgement
+2,2025-1,Class E,False,"no rating in data (144A, not offered)","no rating in data (144A, not offered)",,0.08390038830991868,0.13898429468051654,1.6565393495811254,False,,,not in data (no rating-action source),inference (no rating row; offered = False); typical multiple = judgement
+4,2024-5,Class C,True,Aa2 (sf),Asf,,0.324673130894517,0.6801103609130548,2.0947540655405072,False,A,2.25,not in data (no rating-action source),reported; typical multiple = judgement
+5,2024-2,Class B,True,Aaa (sf),AAsf,,0.5415895270062918,,,True,AA,3.0,not in data (no rating-action source),reported; typical multiple = judgement
+6,2024-1,Class D,True,Baa3 (sf),BBBsf,,0.15731589349385297,0.3892436025679982,2.474280213672166,False,BBB,1.5,not in data (no rating-action source),reported; typical multiple = judgement

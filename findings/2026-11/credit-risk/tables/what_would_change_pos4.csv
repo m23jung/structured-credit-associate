@@ -1,0 +1,4 @@
+position_id,position,signal,threshold,current,status,check_date,check_date_basis,action_if_trips,primary
+4,4 · 2024-5 C,Class C break-even multiple,below 1.14x,≥1.72x,ok,2026-12-15,next distribution (projected),Move 2024-5 C to Watch,True
+4,4 · 2024-5 C,2024-5 extension rate (hides delinquency; read with 60+ DQ),above 8.0%,6.5%,ok,2026-12-15,next distribution (projected),Move 2024-5 C to Watch and review extension policy,False
+4,4 · 2024-5 C,"2024-5 excess spread minus net loss rate, trailing 3 months (info only, not scored)",not scored,-0.4 pts (current month -2.3 pts),"info only, not scored",2026-12-15,next distribution (projected),"No change to the call: watched because 2024-5 residual cash depends on the margin; Class C cushion is unaffected unless losses run far above the downside (no principal loss in any tested case, coverage_multiples.csv)",False

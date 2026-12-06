@@ -1,0 +1,17 @@
+metric_key,driver,group,2024-1,2024-2,2024-5,2025-1,nature,months_seasoned,unit
+cnl_ratio,CNL,Outcome,0.1236,0.1254,0.0957,0.0931,reported,22,pct
+cum_gross_ratio,Cumulative gross loss,Outcome,0.183146,0.188702,0.154294,0.151278,reported,22,pct
+cum_recovery_rate,Cumulative recovery rate,Outcome,0.324895,0.335725,0.379514,0.384409,reported,22,pct
+annualized_net_loss_rate,Annualized net loss,Outcome,0.151091,0.140907,0.110343,0.119704,reported,22,pct
+dq_60_plus_pct,60+ day DQ,Outcome,0.085141,0.10748,0.0866094,0.0762784,reported,22,pct
+extension_rate,Extension rate,Outcome,0.0713,0.0604,0.0534,0.0583,reported,22,pct
+stress,60+ DQ plus extended (stress),Outcome,0.156441,0.16788,0.140009,0.134578,proxy,22,pct
+cpr_proxy,"Prepayment speed (CPR, estimate)",Outcome,0.0853867,0.0740294,0.11418,0.103336,estimate,22,pct
+excess_spread_annualized,Excess spread (approx.),Outcome,0.126114,0.128808,0.111283,0.120601,estimate,22,pct
+cutoff_proprietary_score,Proprietary score at cutoff,Pool at cutoff,249,248,255,257,reported,22,int
+cutoff_bureau_score,Bureau score at cutoff,Pool at cutoff,595,592,601,602,reported,22,int
+cutoff_wa_apr,WA APR at cutoff,Pool at cutoff,0.2272,0.2262,0.2162,0.2132,reported,22,pct
+cutoff_new_pct,New vehicles at cutoff,Pool at cutoff,0.0202,0.0241,0.0885,0.1118,reported,22,pct
+cutoff_term_73plus_pct,Term 73+ months at cutoff,Pool at cutoff,0.4773,0.4977,0.583,0.5885,reported,22,pct
+cutoff_bureau_lt540_pct,Bureau score < 540 at cutoff,Pool at cutoff,0.2436,0.2579,0.2264,0.2198,reported,22,pct
+cutoff_wa_ltv,WA LTV at cutoff,Pool at cutoff,1.1429,1.1401,1.1647,1.1716,reported,22,pct

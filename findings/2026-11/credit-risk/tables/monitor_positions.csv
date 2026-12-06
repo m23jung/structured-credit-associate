@@ -1,0 +1,8 @@
+call,position,balance_or_share,cushion_estimate,cash_last_6m,top_trigger
+reduce candidate,7 · 2024-1 Residual,100% of certificates,0.99x,1273027.51,half-cash loss multiple 0.99x vs line 1.10x
+watch,2 · 2025-1 Class E,$20.0m,1.21x,748000.0,break-even multiple 1.21x vs line 1.17x
+watch,3 · 2025-1 Residual,100% of certificates,1.10x,26799075.529999997,half-cash loss multiple 1.10x vs line 1.10x
+watch,6 · 2024-1 Class D,$25.0m,1.18x,730000.0,hard CE vs typical for rating 1.37x vs line 1.50x
+hold,4 · 2024-5 Class C,$40.0m,≥1.72x,927999.9999999999,break-even multiple ≥1.72x vs line 1.14x
+closed,1 · 2025-1 Class A-3,repaid,n/a,15905407.853080846,repaid in full
+closed,5 · 2024-2 Class B,repaid,n/a,0.0,repaid in full

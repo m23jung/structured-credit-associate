@@ -1,0 +1,7 @@
+position,deal,halfcash_threshold,halfcash_current,halfcash_status,breached,near,call
+3,2025-1,1.0,1.0950785249013952,near,0,2,watch
+7,2024-1,1.0,0.988307268957612,near,2,2,reduce candidate
+3,2025-1,1.1,1.0950785249013952,near,0,2,watch
+7,2024-1,1.1,0.988307268957612,breached,3,1,reduce candidate
+3,2025-1,1.2,1.0950785249013952,breached,1,1,watch
+7,2024-1,1.2,0.988307268957612,breached,3,1,reduce candidate

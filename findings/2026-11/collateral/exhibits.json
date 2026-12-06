@@ -1,0 +1,628 @@
+[
+ {
+  "id": "age_adjusted_shock",
+  "title": "Delinquency is higher than a year ago because the loans are older, not because of a market-wide shock",
+  "table": "tables/age_adjusted_common_shock.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "proxy",
+  "scope": "portfolio",
+  "chart": "line x=ym y=raw_median_yoy,mean_age_effect_yoy,calendar_shock_yoy filter=metric:dq_60_plus_pct",
+  "deck": false,
+  "takeaway": "Delinquency is up from a year ago because the loans are older (+2.5 points), not a market-wide shock (-0.5 points); extensions are not hiding it. Unemployment and used-car prices show no stable link (the correlation changes sign between the 12-month and full samples).",
+  "chain": "Delinquency",
+  "format": {
+   "raw_median_yoy": "pct",
+   "mean_age_effect_yoy": "pct",
+   "calendar_shock_yoy": "pct",
+   "raw_mean_yoy": "pct"
+  },
+  "section": "explain",
+  "priority": 1,
+  "finding": 1
+ },
+ {
+  "id": "dq_vs_extensions",
+  "title": "60+ day DQ and extension rate together, vs same-age peers",
+  "table": "tables/driver_extensions.csv",
+  "script": "scripts/analysis/collateral/04_drivers.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=dq_60_plus_pct,extension_rate,stress_60dq_plus_ext series=window",
+  "deck": false,
+  "takeaway": "Extension rates are flat to slightly higher while delinquency rises, so extensions are not masking the deterioration.",
+  "column_nature": {
+   "stress_60dq_plus_ext": "proxy",
+   "peer_median_stress_same_age": "proxy"
+  },
+  "format": {
+   "dq_60_plus_pct": "pct",
+   "extension_rate": "pct",
+   "stress_60dq_plus_ext": "pct",
+   "peer_median_stress_same_age": "pct"
+  },
+  "section": "explain",
+  "priority": 2,
+  "finding": 1
+ },
+ {
+  "id": "macro_relations",
+  "title": "Macro context: recoveries vs used-car prices, DQ and losses vs unemployment (proxy)",
+  "table": "tables/macro_relations.csv",
+  "script": "scripts/analysis/collateral/11_macro_context.py",
+  "nature": "proxy",
+  "scope": "portfolio",
+  "chart": "table x=relation y=pearson_r,n series=window",
+  "takeaway": "The links to used-car prices and unemployment are small or change sign between the 12-month and full samples, so they are consistent with at most a minor common influence and do not explain the gaps between deals.",
+  "deck": false,
+  "section": "explain",
+  "priority": 3,
+  "finding": 1
+ },
+ {
+  "id": "cnl_vs_history",
+  "title": "Two of four deals sit above Exeter's history at the same age",
+  "table": "tables/curve_cnl_by_age.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "line x=months_seasoned y=deal_cnl,annexa_cnl_median band=annexa_cnl_p10,annexa_cnl_p90 facet=deal",
+  "deck": true,
+  "takeaway": "2024-1 and 2024-2 are above Exeter's history at the same age and 2024-5 and 2025-1 are in line: over six months the first two added +1.4 and +0.8 points of CNL more than the Annex A median, the other two -0.1 and -0.2 points.",
+  "chain": "Charge-off",
+  "format": {
+   "deal_cnl": "pct",
+   "deal_dq60": "pct",
+   "peer_cnl_p10": "pct",
+   "peer_cnl_median": "pct",
+   "peer_cnl_p90": "pct",
+   "peer_dq60_p10": "pct",
+   "peer_dq60_median": "pct",
+   "peer_dq60_p90": "pct",
+   "annexa_cnl_median": "pct",
+   "annexa_cnl_min": "pct",
+   "annexa_cnl_max": "pct",
+   "annexa_cnl_p10": "pct",
+   "annexa_cnl_p90": "pct"
+  },
+  "section": "explain",
+  "priority": 1,
+  "finding": 2
+ },
+ {
+  "id": "trend_6v6",
+  "title": "Net loss rose in all four deals over the last 6 months",
+  "table": "tables/trend_6v6_by_deal.csv",
+  "script": "scripts/analysis/collateral/01_trends.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=ann_net_loss_rate,dq_60_plus_pct series=window",
+  "deck": false,
+  "takeaway": "Net loss rose in all four deals over the last 6 months (annualized, 10.2% to 17.3% vs 8.5% to 15.1% before); only 2024-1 and 2024-2 are above Exeter's history at the same age, because of gross losses and weaker pool quality, not recoveries.",
+  "column_nature": {
+   "dq_91_plus_pct": "proxy",
+   "stress_60dq_plus_ext": "proxy",
+   "cpr_proxy": "proxy",
+   "excess_spread_annualized": "estimate",
+   "severity_proxy": "proxy"
+  },
+  "format": {
+   "ann_net_loss_rate": "pct",
+   "ann_gross_co_rate": "pct",
+   "cnl_ratio": "pct",
+   "cum_recovery_rate": "pct",
+   "dq_31_plus_pct": "pct",
+   "dq_60_plus_pct": "pct",
+   "dq_91_plus_pct": "pct",
+   "extension_rate": "pct",
+   "stress_60dq_plus_ext": "pct",
+   "cpr_proxy": "pct",
+   "prin_coll_rate_ann": "pct",
+   "excess_spread_annualized": "pct"
+  },
+  "section": "explain",
+  "priority": 2,
+  "finding": 2,
+  "headline": true
+ },
+ {
+  "id": "rank_vs_history_peers",
+  "title": "Percentile rank vs Annex A history and vs peers, now and 6 months ago",
+  "table": "tables/rank_move_summary.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=hist_pctile_now,hist_pctile_6m_ago series=metric filter=metric:cnl_ratio",
+  "deck": false,
+  "takeaway": "Every deal ranks worse against Exeter's history at the same age than it did six months ago.",
+  "format": {
+   "pctile_change": "pct",
+   "hist_pctile_6m_ago": "pct",
+   "hist_pctile_now": "pct"
+  },
+  "section": "explain",
+  "priority": 3,
+  "finding": 2
+ },
+ {
+  "id": "pair_gap",
+  "title": "The gap between deals comes from gross losses, not recoveries",
+  "table": "tables/pair_gap_held.csv",
+  "script": "scripts/analysis/collateral/05_why_differ.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "stacked_bar x=pair y=cnl_gap_from_gross_loss,cnl_gap_from_recovery filter=basis:same_age",
+  "deck": true,
+  "takeaway": "2024-1 is behind 2025-1 mostly because it charged off more (+2.1 points of CNL) rather than recovered less (+1.0 point). Benchmark: 2024-1 vs 2025-1 at the same age.",
+  "column_nature": {
+   "stress_a": "proxy",
+   "stress_b": "proxy",
+   "stress_gap": "proxy",
+   "cpr_proxy_a": "proxy",
+   "cpr_proxy_b": "proxy",
+   "cpr_proxy_gap": "proxy",
+   "excess_spread_annualized_a": "estimate",
+   "excess_spread_annualized_b": "estimate",
+   "excess_spread_annualized_gap": "estimate"
+  },
+  "format": {
+   "cnl_ratio_a": "pct",
+   "cnl_ratio_b": "pct",
+   "cnl_ratio_gap": "pct",
+   "cum_gross_ratio_a": "pct",
+   "cum_gross_ratio_b": "pct",
+   "cum_gross_ratio_gap": "pct",
+   "cum_recovery_rate_a": "pct",
+   "cum_recovery_rate_b": "pct",
+   "cum_recovery_rate_gap": "pct",
+   "dq_60_plus_pct_a": "pct",
+   "dq_60_plus_pct_b": "pct",
+   "dq_60_plus_pct_gap": "pct",
+   "extension_rate_a": "pct",
+   "extension_rate_b": "pct",
+   "extension_rate_gap": "pct",
+   "stress_a": "pct",
+   "stress_b": "pct",
+   "stress_gap": "pct",
+   "annualized_net_loss_rate_a": "pct",
+   "annualized_net_loss_rate_b": "pct",
+   "annualized_net_loss_rate_gap": "pct",
+   "cpr_proxy_a": "pct",
+   "cpr_proxy_b": "pct",
+   "cpr_proxy_gap": "pct",
+   "excess_spread_annualized_a": "pct",
+   "excess_spread_annualized_b": "pct",
+   "excess_spread_annualized_gap": "pct",
+   "cnl_gap_from_gross_loss": "pct",
+   "cnl_gap_from_recovery": "pct",
+   "cnl_gap_decomp_residual": "pct",
+   "new_pct_gap": "pct",
+   "term_73plus_pct_gap": "pct",
+   "bureau_lt540_pct_gap": "pct"
+  },
+  "chain": "Recovery",
+  "section": "explain",
+  "priority": 1,
+  "finding": 3
+ },
+ {
+  "id": "recovery_severity",
+  "title": "Gross charge-offs, net losses and recovery rate",
+  "table": "tables/driver_recovery_severity.csv",
+  "script": "scripts/analysis/collateral/04_drivers.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=gross_co_ann,net_loss_ann series=window",
+  "deck": false,
+  "takeaway": "The 2024-5 and 2025-1 deals recover a higher share of charged-off balances than 2024-1 and 2024-2 and than their peers.",
+  "format": {
+   "recovery_rate_period": "pct",
+   "cum_recovery_rate": "pct",
+   "peer_median_cum_recovery": "pct"
+  },
+  "section": "explain",
+  "priority": 3,
+  "finding": 3
+ },
+ {
+  "id": "pair_gap_all_pairs",
+  "title": "CNL gap by deal pair at the same age and today (all 6 pairs)",
+  "table": "tables/pair_gap_attribution.csv",
+  "script": "scripts/analysis/collateral/05_why_differ.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "stacked_bar x=pair y=cnl_gap_from_gross_loss,cnl_gap_from_recovery filter=basis:same_age",
+  "deck": false,
+  "takeaway": "All six pairs, including the pairs that do not involve a position's main comparison.",
+  "section": "explain",
+  "priority": 3,
+  "finding": 3,
+  "format": {
+   "cnl_ratio_a": "pct",
+   "cnl_ratio_b": "pct",
+   "cnl_ratio_gap": "pct",
+   "cum_gross_ratio_a": "pct",
+   "cum_gross_ratio_b": "pct",
+   "cum_gross_ratio_gap": "pct",
+   "cum_recovery_rate_a": "pct",
+   "cum_recovery_rate_b": "pct",
+   "cum_recovery_rate_gap": "pct",
+   "dq_60_plus_pct_a": "pct",
+   "dq_60_plus_pct_b": "pct",
+   "dq_60_plus_pct_gap": "pct",
+   "extension_rate_a": "pct",
+   "extension_rate_b": "pct",
+   "extension_rate_gap": "pct",
+   "stress_a": "pct",
+   "stress_b": "pct",
+   "stress_gap": "pct",
+   "annualized_net_loss_rate_a": "pct",
+   "annualized_net_loss_rate_b": "pct",
+   "annualized_net_loss_rate_gap": "pct",
+   "cpr_proxy_a": "pct",
+   "cpr_proxy_b": "pct",
+   "cpr_proxy_gap": "pct",
+   "excess_spread_annualized_a": "pct",
+   "excess_spread_annualized_b": "pct",
+   "excess_spread_annualized_gap": "pct",
+   "cnl_gap_from_gross_loss": "pct",
+   "cnl_gap_from_recovery": "pct",
+   "cnl_gap_decomp_residual": "pct",
+   "new_pct_gap": "pct",
+   "term_73plus_pct_gap": "pct",
+   "bureau_lt540_pct_gap": "pct"
+  }
+ },
+ {
+  "id": "margin_last12_by_deal",
+  "title": "On the trailing 3-month average, 2024-1, 2024-2 and 2024-5 are below zero margin; 2024-5's November move is a one-month spike",
+  "table": "tables/margin_portfolio_last12.csv",
+  "script": "scripts/analysis/collateral/10_margin_seasonality.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "line x=ym_s y=margin_t3,margin facet=deal",
+  "deck": false,
+  "takeaway": "Excess spread minus net loss, trailing 3 months: -6.8 (2024-1), -4.2 (2024-2), -0.4 (2024-5) and +0.7 (2025-1) points; below zero the pool stops building OC from cash flow. The current month is context. Benchmark: each deal's own last 12 months.",
+  "section": "explain",
+  "priority": 1,
+  "finding": 4,
+  "chain": "Excess spread",
+  "format": {
+   "excess_spread_annualized": "pct",
+   "annualized_net_loss_rate": "pct",
+   "margin": "pct",
+   "margin_t3": "pct"
+  }
+ },
+ {
+  "id": "oc_residual_last6",
+  "title": "Residual cash and OC gap to target, last 6 months",
+  "table": "tables/excess_spread_vs_net_loss_last6.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "line x=distribution_date y=residual_cash facet=deal",
+  "deck": false,
+  "takeaway": "Residual cash is what the thinner margin takes away first, and it is the position that carries this exposure.",
+  "section": "explain",
+  "priority": 3,
+  "finding": 4,
+  "format": {
+   "excess_spread_annualized": "pct",
+   "annualized_net_loss_rate": "pct",
+   "annualized_gross_co_rate": "pct",
+   "excess_spread_minus_net_loss": "pct",
+   "oc_pct": "pct"
+  }
+ },
+ {
+  "id": "why_deals_differ_table",
+  "title": "Why the deals differ: the 2024-1 and 2024-2 pools started weaker",
+  "table": "tables/why_deals_differ_table.csv",
+  "script": "scripts/analysis/collateral/12_explain_tables.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table x=driver y=2024-1,2024-2,2024-5,2025-1",
+  "column_nature": {
+   "cpr_proxy": "estimate"
+  },
+  "deck": false,
+  "takeaway": "The two 2024 pools started with lower proprietary scores, fewer new vehicles and shorter terms, and they show higher gross losses at the same age; recovery rates and extension rates differ much less.",
+  "section": "explain",
+  "priority": 1
+ },
+ {
+  "id": "why_deals_differ_chart",
+  "title": "Gross loss, net loss and recovery at the same age",
+  "table": "tables/why_deals_differ_chart.csv",
+  "script": "scripts/analysis/collateral/12_explain_tables.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=cum_gross_ratio,cnl_ratio",
+  "deck": false,
+  "takeaway": "At the same age the two 2024 deals have lost more gross and net, which is the pool-quality gap seen in the table.",
+  "section": "explain",
+  "priority": 3,
+  "format": {
+   "cum_gross_ratio": "pct",
+   "cnl_ratio": "pct",
+   "cum_recovery_rate": "pct"
+  }
+ },
+ {
+  "id": "why_deals_differ_full",
+  "title": "Why the deals differ: all drivers at the same age",
+  "table": "tables/why_deals_differ_full.csv",
+  "script": "scripts/analysis/collateral/12_explain_tables.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table x=driver y=2024-1,2024-2,2024-5,2025-1",
+  "column_nature": {
+   "cpr_proxy": "estimate"
+  },
+  "deck": false,
+  "takeaway": "Full driver list behind the compact table, including delinquency, extensions, prepayment and the other pool features.",
+  "section": "explain",
+  "priority": 3,
+  "format": {}
+ },
+ {
+  "id": "calendar_common_shock",
+  "title": "All EART deals: median month-over-month change by calendar month (seasonality view)",
+  "table": "tables/common_shock.csv",
+  "script": "scripts/analysis/collateral/03_calendar.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "line x=ym y=dq_60_plus_pct_mom_median,extension_rate_mom_median",
+  "deck": false,
+  "takeaway": "Month-over-month moves line up across deals, which is mostly seasonality; the year-over-year view net of ageing is in the age-adjusted exhibit.",
+  "column_nature": {
+   "stress_mom_median": "proxy",
+   "cpr_proxy_mom_median": "proxy",
+   "stress_yoy_median": "proxy",
+   "cpr_proxy_yoy_median": "proxy"
+  }
+ },
+ {
+  "id": "mix_comparison",
+  "title": "Pool mix at cutoff vs loss and delinquency at the same age",
+  "table": "tables/deal_compare_same_age.csv",
+  "script": "scripts/analysis/collateral/05_why_differ.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table x=metric y=value series=deal",
+  "deck": false,
+  "takeaway": "The later deals have higher proprietary scores, more new-vehicle share and longer terms at cutoff, and lower losses at the same age.",
+  "format": {
+   "value": "num"
+  }
+ },
+ {
+  "id": "cnl_curve_2024-1",
+  "title": "2024-1: CNL vs Annex A range and peer band by months seasoned",
+  "table": "tables/curve_cnl_by_age.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "deal:2024-1",
+  "chart": "line x=months_seasoned y=deal_cnl filter=deal:2024-1 band=annexa_cnl_p10,annexa_cnl_p90 line2=annexa_cnl_median band2=peer_cnl_p10,peer_cnl_p90",
+  "deck": false,
+  "takeaway": "Where this deal's cumulative net loss sits relative to Exeter history and same-age peers at each age."
+ },
+ {
+  "id": "dq_ext_series_2024-1",
+  "title": "2024-1: 60+ day DQ and extension rate over time",
+  "table": "tables/monthly_series_portfolio.csv",
+  "script": "scripts/analysis/collateral/01_trends.py",
+  "nature": "reported",
+  "scope": "deal:2024-1",
+  "chart": "line x=ym y=dq_60_plus_pct,extension_rate,stress_60dq_plus_ext filter=deal:2024-1",
+  "deck": false,
+  "takeaway": "Delinquency and extensions shown together so extensions cannot hide a rise in delinquency.",
+  "column_nature": {
+   "dq_91_plus_pct": "proxy",
+   "stress_60dq_plus_ext": "proxy",
+   "cpr_proxy": "proxy",
+   "excess_spread_annualized": "estimate"
+  }
+ },
+ {
+  "id": "cnl_curve_2024-2",
+  "title": "2024-2: CNL vs Annex A range and peer band by months seasoned",
+  "table": "tables/curve_cnl_by_age.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "deal:2024-2",
+  "chart": "line x=months_seasoned y=deal_cnl filter=deal:2024-2 band=annexa_cnl_p10,annexa_cnl_p90 line2=annexa_cnl_median band2=peer_cnl_p10,peer_cnl_p90",
+  "deck": false,
+  "takeaway": "Where this deal's cumulative net loss sits relative to Exeter history and same-age peers at each age."
+ },
+ {
+  "id": "dq_ext_series_2024-2",
+  "title": "2024-2: 60+ day DQ and extension rate over time",
+  "table": "tables/monthly_series_portfolio.csv",
+  "script": "scripts/analysis/collateral/01_trends.py",
+  "nature": "reported",
+  "scope": "deal:2024-2",
+  "chart": "line x=ym y=dq_60_plus_pct,extension_rate,stress_60dq_plus_ext filter=deal:2024-2",
+  "deck": false,
+  "takeaway": "Delinquency and extensions shown together so extensions cannot hide a rise in delinquency.",
+  "column_nature": {
+   "dq_91_plus_pct": "proxy",
+   "stress_60dq_plus_ext": "proxy",
+   "cpr_proxy": "proxy",
+   "excess_spread_annualized": "estimate"
+  }
+ },
+ {
+  "id": "cnl_curve_2024-5",
+  "title": "2024-5: CNL vs Annex A range and peer band by months seasoned",
+  "table": "tables/curve_cnl_by_age.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "deal:2024-5",
+  "chart": "line x=months_seasoned y=deal_cnl filter=deal:2024-5 band=annexa_cnl_p10,annexa_cnl_p90 line2=annexa_cnl_median band2=peer_cnl_p10,peer_cnl_p90",
+  "deck": false,
+  "takeaway": "Where this deal's cumulative net loss sits relative to Exeter history and same-age peers at each age."
+ },
+ {
+  "id": "dq_ext_series_2024-5",
+  "title": "2024-5: 60+ day DQ and extension rate over time",
+  "table": "tables/monthly_series_portfolio.csv",
+  "script": "scripts/analysis/collateral/01_trends.py",
+  "nature": "reported",
+  "scope": "deal:2024-5",
+  "chart": "line x=ym y=dq_60_plus_pct,extension_rate,stress_60dq_plus_ext filter=deal:2024-5",
+  "deck": false,
+  "takeaway": "Delinquency and extensions shown together so extensions cannot hide a rise in delinquency.",
+  "column_nature": {
+   "dq_91_plus_pct": "proxy",
+   "stress_60dq_plus_ext": "proxy",
+   "cpr_proxy": "proxy",
+   "excess_spread_annualized": "estimate"
+  }
+ },
+ {
+  "id": "cnl_curve_2025-1",
+  "title": "2025-1: CNL vs Annex A range and peer band by months seasoned",
+  "table": "tables/curve_cnl_by_age.csv",
+  "script": "scripts/analysis/collateral/02_benchmark.py",
+  "nature": "reported",
+  "scope": "deal:2025-1",
+  "chart": "line x=months_seasoned y=deal_cnl filter=deal:2025-1 band=annexa_cnl_p10,annexa_cnl_p90 line2=annexa_cnl_median band2=peer_cnl_p10,peer_cnl_p90",
+  "deck": false,
+  "takeaway": "Where this deal's cumulative net loss sits relative to Exeter history and same-age peers at each age."
+ },
+ {
+  "id": "dq_ext_series_2025-1",
+  "title": "2025-1: 60+ day DQ and extension rate over time",
+  "table": "tables/monthly_series_portfolio.csv",
+  "script": "scripts/analysis/collateral/01_trends.py",
+  "nature": "reported",
+  "scope": "deal:2025-1",
+  "chart": "line x=ym y=dq_60_plus_pct,extension_rate,stress_60dq_plus_ext filter=deal:2025-1",
+  "deck": false,
+  "takeaway": "Delinquency and extensions shown together so extensions cannot hide a rise in delinquency.",
+  "column_nature": {
+   "dq_91_plus_pct": "proxy",
+   "stress_60dq_plus_ext": "proxy",
+   "cpr_proxy": "proxy",
+   "excess_spread_annualized": "estimate"
+  }
+ },
+ {
+  "id": "excess_spread_2024-1",
+  "title": "2024-1: excess spread vs net loss and OC vs target, last 6 months",
+  "table": "tables/excess_spread_vs_net_loss_last6.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "line x=distribution_date y=excess_spread_annualized,annualized_net_loss_rate filter=deal:2024-1",
+  "deck": false,
+  "takeaway": "The gap between annualized excess spread and annualized net loss is the margin that keeps OC at target and the residual paying.",
+  "column_nature": {
+   "excess_spread_annualized": "estimate",
+   "excess_spread_minus_net_loss": "estimate"
+  }
+ },
+ {
+  "id": "excess_spread_2024-2",
+  "title": "2024-2: excess spread vs net loss and OC vs target, last 6 months",
+  "table": "tables/excess_spread_vs_net_loss_last6.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "estimate",
+  "scope": "deal:2024-2",
+  "chart": "line x=distribution_date y=excess_spread_annualized,annualized_net_loss_rate filter=deal:2024-2",
+  "deck": false,
+  "takeaway": "The gap between annualized excess spread and annualized net loss is the margin that keeps OC at target and the residual paying.",
+  "column_nature": {
+   "excess_spread_annualized": "estimate",
+   "excess_spread_minus_net_loss": "estimate"
+  }
+ },
+ {
+  "id": "excess_spread_2024-5",
+  "title": "2024-5: excess spread vs net loss and OC vs target, last 6 months",
+  "table": "tables/excess_spread_vs_net_loss_last6.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "line x=distribution_date y=excess_spread_annualized,annualized_net_loss_rate filter=deal:2024-5",
+  "deck": false,
+  "takeaway": "The gap between annualized excess spread and annualized net loss is the margin that keeps OC at target and the residual paying.",
+  "column_nature": {
+   "excess_spread_annualized": "estimate",
+   "excess_spread_minus_net_loss": "estimate"
+  }
+ },
+ {
+  "id": "excess_spread_2025-1",
+  "title": "2025-1: excess spread vs net loss and OC vs target, last 6 months",
+  "table": "tables/excess_spread_vs_net_loss_last6.csv",
+  "script": "scripts/analysis/collateral/09_age_adjusted_shock.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "line x=distribution_date y=excess_spread_annualized,annualized_net_loss_rate filter=deal:2025-1",
+  "deck": false,
+  "takeaway": "The gap between annualized excess spread and annualized net loss is the margin that keeps OC at target and the residual paying.",
+  "column_nature": {
+   "excess_spread_annualized": "estimate",
+   "excess_spread_minus_net_loss": "estimate"
+  }
+ },
+ {
+  "id": "deal_metrics_by_age",
+  "title": "Portfolio deals by months seasoned: five metrics",
+  "table": "tables/deal_metrics_by_age.csv",
+  "script": "scripts/analysis/collateral/14_peer_bands.py",
+  "nature": "reported",
+  "column_nature": {
+   "margin_t3": "estimate"
+  },
+  "scope": "portfolio",
+  "chart": "line x=months_seasoned y=value series=deal facet=metric",
+  "section": "workpaper",
+  "deck": false,
+  "takeaway": "Each deal's own history on one age axis, ready to overlay on the peer band.",
+  "format": {
+   "value": "pct"
+  }
+ },
+ {
+  "id": "peer_bands_by_age",
+  "title": "Same-age peer band (p10, median, p90) per metric",
+  "table": "tables/peer_bands_by_age.csv",
+  "script": "scripts/analysis/collateral/14_peer_bands.py",
+  "nature": "reported",
+  "column_nature": {
+   "margin_t3": "estimate"
+  },
+  "scope": "portfolio",
+  "chart": "band x=months_seasoned y=peer_median band=peer_p10,peer_p90 facet=metric",
+  "section": "workpaper",
+  "deck": false,
+  "takeaway": "One shared non-portfolio peer band per metric, blank where fewer than five peers are at that age.",
+  "format": {
+   "peer_p10": "pct",
+   "peer_p25": "pct",
+   "peer_median": "pct",
+   "peer_p90": "pct",
+   "n_peers": "int"
+  }
+ },
+ {
+  "id": "peer_status",
+  "title": "Percentile vs same-age peers, now and 6 months ago",
+  "table": "tables/peer_status.csv",
+  "script": "scripts/analysis/collateral/14_peer_bands.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table x=metric y=peer_pctile series=asof",
+  "section": "workpaper",
+  "deck": false,
+  "takeaway": "Where each deal ranks against peers at its own age today and six months earlier.",
+  "format": {
+   "deal_value": "pct",
+   "peer_pctile": "pct",
+   "n_peers": "int"
+  }
+ }
+]

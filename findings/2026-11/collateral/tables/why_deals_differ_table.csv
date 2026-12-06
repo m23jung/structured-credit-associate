@@ -1,0 +1,7 @@
+metric_key,driver,group,2024-1,2024-2,2024-5,2025-1,nature,months_seasoned,unit
+cnl_ratio,CNL,Outcome,0.1236,0.1254,0.0957,0.0931,reported,22,pct
+cum_gross_ratio,Cumulative gross loss,Outcome,0.183146,0.188702,0.154294,0.151278,reported,22,pct
+cum_recovery_rate,Cumulative recovery rate,Outcome,0.324895,0.335725,0.379514,0.384409,reported,22,pct
+cutoff_proprietary_score,Proprietary score at cutoff,Pool at cutoff,249,248,255,257,reported,22,int
+cutoff_new_pct,New vehicles at cutoff,Pool at cutoff,0.0202,0.0241,0.0885,0.1118,reported,22,pct
+cutoff_term_73plus_pct,Term 73+ months at cutoff,Pool at cutoff,0.4773,0.4977,0.583,0.5885,reported,22,pct

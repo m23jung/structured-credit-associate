@@ -1,0 +1,9 @@
+subset,horizon_months,method,n,mean_added_ratio,median_added_ratio,pooled_added_ratio,fit_note
+"origin Oct-Dec, ages 16-36",6,runrate,57,0.8644598422863211,0.8652822032786326,0.8608884669093007,no calibration
+"origin Oct-Dec, ages 16-36",6,runrate_cal,57,1.0087414373710282,1.0004815859768785,1.005721741782655,factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)
+"origin Oct-Dec, ages 16-36",6,runrate_cal_loo,57,1.0086147651387631,1.0006074041068809,1.0055383486609646,factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)
+"origin Oct-Dec, ages 16-36",6,runrate_cal_split,25,0.992509024389466,0.9673851868172858,0.9873358606396286,"factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)"
+"origin Oct-Dec, ages 16-36",12,runrate,51,0.8368105769574136,0.828945255030561,0.8342319276259359,no calibration
+"origin Oct-Dec, ages 16-36",12,runrate_cal,51,0.9687801896791425,0.9638075941138641,0.966006179893725,factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)
+"origin Oct-Dec, ages 16-36",12,runrate_cal_loo,51,0.9687774534040392,0.9624795227860649,0.9659385146365919,factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)
+"origin Oct-Dec, ages 16-36",12,runrate_cal_split,20,0.9372876144506375,0.9419432146948733,0.9324349745219019,"factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)"

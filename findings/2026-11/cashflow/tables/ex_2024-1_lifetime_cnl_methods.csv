@@ -1,0 +1,9 @@
+method,lifetime_cnl
+cnl to date,0.1953
+"curve method, mature Annex A (to month 56)",0.256432518299493
+"curve method, recent-regime shape (to month 56)",0.26001604422464614
+"curve method, recent-regime shape incl. tail (alternative, scenario alt_method)",0.2736683472162952
+base: calibrated run-rate (expected case),0.292717683163334
+previous base: uncalibrated run-rate (scenario base_uncalibrated),0.28286632424229285
+downside,0.31646450635200274
+severe (no-call run),0.3313929453226191

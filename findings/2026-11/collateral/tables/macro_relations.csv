@@ -1,0 +1,19 @@
+window,relation,y,x,n,first,last,pearson_r,spearman_r,nature,start_value,end_value
+last12,"recovery change vs used-car CPI YoY, same month",recovery_yoy_chg,used_cpi_yoy,12,2025-11,2026-10,0.0836625,0.251748,proxy,,
+last12,"recovery change vs used-car CPI YoY, 3 months earlier",recovery_yoy_chg,used_cpi_yoy_lag3,12,2025-11,2026-10,-0.419226,-0.552448,proxy,,
+last12,net loss rate change vs unemployment change,net_loss_yoy_chg,unrate_yoy_chg,12,2025-11,2026-10,-0.584572,-0.594736,proxy,,
+last12,"60+ DQ YoY (median, raw) vs unemployment change",dq60_raw_yoy_median,unrate_yoy_chg,12,2025-11,2026-10,0.68307,0.842543,proxy,,
+last12,60+ DQ calendar effect (age removed) vs unemployment change,dq60_calendar_effect_yoy,unrate_yoy_chg,12,2025-11,2026-10,0.712833,0.74342,proxy,,
+full_overlap,"recovery change vs used-car CPI YoY, same month",recovery_yoy_chg,used_cpi_yoy,43,2023-04,2026-10,-0.0941201,-0.0575355,proxy,,
+full_overlap,"recovery change vs used-car CPI YoY, 3 months earlier",recovery_yoy_chg,used_cpi_yoy_lag3,43,2023-04,2026-10,-0.32568,-0.192842,proxy,,
+full_overlap,net loss rate change vs unemployment change,net_loss_yoy_chg,unrate_yoy_chg,42,2023-04,2026-10,-0.545037,-0.591748,proxy,,
+full_overlap,"60+ DQ YoY (median, raw) vs unemployment change",dq60_raw_yoy_median,unrate_yoy_chg,42,2023-04,2026-10,-0.304881,-0.277651,proxy,,
+full_overlap,60+ DQ calendar effect (age removed) vs unemployment change,dq60_calendar_effect_yoy,unrate_yoy_chg,42,2023-04,2026-10,-0.202826,-0.10177,proxy,,
+last6_descriptive,recovery_rate_3m,recovery_rate_3m,,6,2026-05,2026-10,,,proxy,0.370229,0.332126
+last6_descriptive,recovery_yoy_chg,recovery_yoy_chg,,6,2026-05,2026-10,,,proxy,0.0249479,0.00525738
+last6_descriptive,used_cpi,used_cpi,,6,2026-05,2026-10,,,proxy,180.005,179.946
+last6_descriptive,used_cpi_yoy,used_cpi_yoy,,6,2026-05,2026-10,,,proxy,-0.0199222,-0.0331254
+last6_descriptive,net_loss_ann_3m,net_loss_ann_3m,,6,2026-05,2026-10,,,proxy,0.0996812,0.109894
+last6_descriptive,unrate,unrate,,6,2026-05,2026-10,,,proxy,4.3,4.1
+last6_descriptive,unrate_yoy_chg,unrate_yoy_chg,,6,2026-05,2026-10,,,proxy,0.1,-0.3
+last6_descriptive,dq60_calendar_effect_yoy,dq60_calendar_effect_yoy,,6,2026-05,2026-10,,,proxy,0.000296639,-0.00464385

@@ -1,0 +1,67 @@
+subset,horizon_months,n,mean_ratio_pred_over_actual,factor,factor_std_across_deals,method,selected,note
+"all origins, ages 16-36",6,221,0.906250792582228,1.1093055478359197,0.039049962581486596,runrate,False,comparison only
+portfolio ages 22/26/34,6,31,0.9142073298248674,1.0989277585911352,0.06393721995296804,runrate,False,comparison only
+portfolio age 22,6,11,0.9430907195838297,1.0704567985647377,0.12962969313895142,runrate,False,comparison only
+portfolio age 26,6,11,0.9181618864315975,1.0992165372519678,0.11066838243505647,runrate,False,comparison only
+portfolio age 34,6,9,0.8740720620445765,1.1462016143859393,0.04728051570458049,runrate,False,comparison only
+"portfolio ages, 2022 deals only",6,18,0.9321966784696991,1.0775195338762997,0.07689136163735803,runrate,False,comparison only
+"portfolio ages, 2023 deals only",6,13,0.8892990009320232,1.1258489711626964,0.03161865158320799,runrate,False,comparison only
+"origin Oct-Dec, ages 16-36",6,57,0.8644598422863211,1.1615906571383485,0.02719537503296859,runrate,False,comparison only
+"origin Oct-Dec, portfolio ages",6,9,0.8798383653085294,1.139766753711764,0.06295211476043232,runrate,False,comparison only
+origin Nov only,6,18,0.8595762906629516,1.1667997482559902,0.03750360899132796,runrate,False,comparison only
+"origin Oct-Dec, 2022 deals",6,32,0.8688217694519176,1.1527538335554695,0.028827951043540797,runrate,False,comparison only
+"origin Oct-Dec, 2023 deals",6,25,0.8588765755143574,1.171830383595121,0.02257124238685749,runrate,False,comparison only
+"all origins, ages 16-36",12,193,0.8679196293398787,1.1552798071245263,0.052891771204414836,runrate,False,comparison only
+portfolio ages 22/26/34,12,27,0.8786429924753726,1.1405542639710815,0.058471532994559934,runrate,False,comparison only
+portfolio age 22,12,11,0.8983090113932721,1.119321403871226,0.10461448237002431,runrate,False,comparison only
+portfolio age 26,12,10,0.8744729782389449,1.1492256131535061,0.08793547033997942,runrate,False,comparison only
+portfolio age 34,12,6,0.8495386481866034,1.1782220553007654,0.03935472902824761,runrate,False,comparison only
+"portfolio ages, 2022 deals only",12,18,0.8881516881273459,1.1260098086426635,0.06077197255556745,runrate,False,comparison only
+"portfolio ages, 2023 deals only",12,9,0.8596256011714263,1.1655910601046207,0.04919524507028847,runrate,False,comparison only
+"origin Oct-Dec, ages 16-36",12,51,0.8368105769574137,1.1987074180267927,0.04084672726757417,runrate,False,comparison only
+"origin Oct-Dec, portfolio ages",12,8,0.8642073609551446,1.1579842512107206,0.044069127252485664,runrate,False,comparison only
+origin Nov only,12,18,0.8342673611469793,1.201508816253448,0.04344502454919159,runrate,False,comparison only
+"origin Oct-Dec, 2022 deals",12,31,0.851838209527672,1.1722459259125884,0.023590901041017968,runrate,False,comparison only
+"origin Oct-Dec, 2023 deals",12,20,0.8135177464735127,1.2354912061468828,0.03001560861994062,runrate,False,comparison only
+"all origins, ages 16-36",6,221,0.9038499696832959,1.1102350793433726,0.04291295977966968,runrate_ds,False,comparison only
+portfolio ages 22/26/34,6,31,0.9098013220434885,1.1002543339916955,0.04478064259963231,runrate_ds,False,comparison only
+portfolio age 22,6,11,0.935812829859273,1.0748955278938594,0.09306376857420562,runrate_ds,False,comparison only
+portfolio age 26,6,11,0.9262122024610541,1.08492383315397,0.07127011552611626,runrate_ds,False,comparison only
+portfolio age 34,6,9,0.8579517364249497,1.1671603247960958,0.054042769303977105,runrate_ds,False,comparison only
+"portfolio ages, 2022 deals only",6,18,0.9307127189979104,1.073834250032092,0.04190949431669384,runrate_ds,False,comparison only
+"portfolio ages, 2023 deals only",6,13,0.8808470801065966,1.1338283451880542,0.02123333385503363,runrate_ds,False,comparison only
+"origin Oct-Dec, ages 16-36",6,57,0.8675558716703258,1.1564108733713123,0.023677514358164432,runrate_ds,True,"SELECTED: origin season matches the current Nov-26 distribution (hindcast bias depends strongly on the origin month, see seasonal_origin_bias.csv), n=57 origins over 11 deals, 6-month horizon (the outlook horizon). One portfolio-wide factor: per-age cells (n about 10) are too thin to separate from noise; the 12-month factor is shown for comparison. Factor = sum(actual CNL added)/sum(predicted CNL added) with the deseasonalized run-rate; applied to remaining gross charge-offs in every projected month"
+"origin Oct-Dec, portfolio ages",6,9,0.8816465826743584,1.1333499251044232,0.05015450558445772,runrate_ds,False,comparison only
+origin Nov only,6,18,0.8536297938642186,1.1751206981373488,0.03788654786540898,runrate_ds,False,comparison only
+"origin Oct-Dec, 2022 deals",6,32,0.8724968739905107,1.1468701871151445,0.02558189911333417,runrate_ds,False,comparison only
+"origin Oct-Dec, 2023 deals",6,25,0.8612313887004891,1.1674816838934217,0.014698928451295997,runrate_ds,False,comparison only
+"all origins, ages 16-36",12,193,0.8705706046581837,1.1516257103230938,0.05077885432208669,runrate_ds,False,comparison only
+portfolio ages 22/26/34,12,27,0.8803413643864814,1.136926468693426,0.0382257687875635,runrate_ds,False,comparison only
+portfolio age 22,12,11,0.8956540375668106,1.1215122874948444,0.07988482869861373,runrate_ds,False,comparison only
+portfolio age 26,12,10,0.8820910837265336,1.1372210415356594,0.05642843792931339,runrate_ds,False,comparison only
+portfolio age 34,12,6,0.8493519313224569,1.17699479954656,0.009799287456466247,runrate_ds,False,comparison only
+"portfolio ages, 2022 deals only",12,18,0.888352113782982,1.1240352301358305,0.03953699615450912,runrate_ds,False,comparison only
+"portfolio ages, 2023 deals only",12,9,0.86431986559348,1.1590312967912195,0.026705553745393216,runrate_ds,False,comparison only
+"origin Oct-Dec, ages 16-36",12,51,0.8440713486985062,1.1883553686309432,0.03556772512567129,runrate_ds,False,comparison only
+"origin Oct-Dec, portfolio ages",12,8,0.8699045075190299,1.149243163114229,0.04378846962295311,runrate_ds,False,comparison only
+origin Nov only,12,18,0.8367258897427258,1.1978806108002793,0.043271233904028615,runrate_ds,False,comparison only
+"origin Oct-Dec, 2022 deals",12,31,0.8578516426842051,1.1639968837574528,0.018898741769100065,runrate_ds,False,comparison only
+"origin Oct-Dec, 2023 deals",12,20,0.822711893020673,1.2220857562550433,0.0243641459718032,runrate_ds,False,comparison only
+"origin Oct-Dec, ages 16-36",6,57,1.0087414373710282,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+"origin Oct-Dec, ages 16-36",12,51,0.9687801896791425,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+portfolio ages 22/26/34,6,31,1.0563516395201318,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+portfolio ages 22/26/34,12,27,1.009246555015593,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+"all origins, ages 16-36",6,221,1.0497946771318025,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+"all origins, ages 16-36",12,193,0.9984148072120348,,,runrate_cal,False,validation row (factor fitted on origin Oct-Dec hindcasts of the same 11 deals (in-sample for Oct-Dec origins)): mean predicted/actual CNL added after calibration; target 1.0
+"origin Oct-Dec, ages 16-36",6,57,1.0086147651387631,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+"origin Oct-Dec, ages 16-36",12,51,0.9687774534040392,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+portfolio ages 22/26/34,6,31,1.0563959310312916,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+portfolio ages 22/26/34,12,27,1.0094406971249026,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+"all origins, ages 16-36",6,221,1.049817327947493,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+"all origins, ages 16-36",12,193,0.998537180600865,,,runrate_cal_loo,False,validation row (factor fitted on the other deals (leave-one-deal-out: out-of-sample for the deal)): mean predicted/actual CNL added after calibration; target 1.0
+"origin Oct-Dec, ages 16-36",6,25,0.992509024389466,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"
+"origin Oct-Dec, ages 16-36",12,20,0.9372876144506375,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"
+portfolio ages 22/26/34,6,13,1.0141436961470207,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"
+portfolio ages 22/26/34,12,9,0.9838975929013597,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"
+"all origins, ages 16-36",6,95,1.0038591278058342,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"
+"all origins, ages 16-36",12,68,0.9512106779258876,,,runrate_cal_split,False,"validation row (factor fitted on 2022 deals, tested on 2023 deals (out-of-sample)): mean predicted/actual CNL added after calibration; target 1.0"

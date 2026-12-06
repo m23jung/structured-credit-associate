@@ -1,0 +1,833 @@
+[
+ {
+  "id": "outlook_by_position",
+  "title": "Outlook by position: base, downside, severe (estimates; closed positions show cash received)",
+  "table": "tables/ex_outcome_matrix.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=label,scenario,total_cash_next6,total_cash_to_end,wal_years,expected_payoff_date,principal_loss",
+  "deck": true,
+  "takeaway": "No held note takes a principal loss in the base or downside case; the 2025-1 E takes one in the severe case, and the 2024-1 residual receives cash only late in the base case and none in the downside.",
+  "column_nature": {
+   "face_held": "reported",
+   "status": "reported"
+  },
+  "format": {
+   "face_held": "usd",
+   "total_cash_next6": "usd",
+   "total_cash_to_end": "usd",
+   "residual_cash_next6": "usd",
+   "principal_loss": "usd",
+   "wal_years": "num"
+  },
+  "section": "outlook",
+  "priority": 1,
+  "step": 3,
+  "headline": true
+ },
+ {
+  "id": "breakeven_by_position",
+  "title": "Break-even lifetime CNL vs base projection, by held position (estimates)",
+  "table": "tables/ex_breakeven_positions.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "bar x=label y=breakeven_multiple_lb ref=1.0 flag=is_lower_bound",
+  "deck": true,
+  "takeaway": "The 2024-1 residual has the least room above the base lifetime CNL of any held position.",
+  "section": "outlook",
+  "priority": 2,
+  "step": 3
+ },
+ {
+  "id": "assumptions",
+  "title": "Scenario assumptions and calibrated parameters",
+  "table": "tables/assumptions_table.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "Every projection rests on these stated assumptions; the clean-up call is assumed exercised in the base case.",
+  "section": "outlook",
+  "priority": 3
+ },
+ {
+  "id": "backtest",
+  "title": "Waterfall back-test: model vs reported (free-run from closing, actual collections); peers shown for context only",
+  "table": "tables/backtest_summary.csv",
+  "script": "scripts/analysis/cashflow/01_backtest.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=max_abs_pct_notes_freerun,max_abs_pct_residual_month highlight=portfolio",
+  "deck": false,
+  "takeaway": "The four portfolio deals pass the pre-set tolerances; several 2022-2023 peers and the Class N deals (2026-1 to 2026-3) fail and are not projected.",
+  "column_nature": {
+   "cum_residual_reported": "reported",
+   "cum_residual_model": "estimate",
+   "max_abs_pct_notes_freerun": "proxy",
+   "PASS": "proxy"
+  }
+ },
+ {
+  "id": "hindcast",
+  "title": "Hindcast on 2022-2023 deals, origins in October-December: predicted / actual CNL added, previous vs calibrated base (target 1.0)",
+  "table": "tables/ex_hindcast_calibration.csv",
+  "script": "scripts/analysis/cashflow/07_hindcast.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "bar x=method y=mean_added_ratio series=horizon_months ref=1.0",
+  "deck": false,
+  "takeaway": "Every uncalibrated method under-predicted CNL added at the same ages; the calibrated run-rate is close to unbiased for October-December origins, in-sample and out-of-sample."
+ },
+ {
+  "id": "2024-1_cnl_vs_breakeven",
+  "title": "2024-1: projected CNL path by scenario vs break-even lines (estimates)",
+  "table": "tables/ex_2024-1_cnl_vs_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "line x=distribution_date y=cnl series=series",
+  "deck": false,
+  "takeaway": "Break-even lines mark the lifetime CNL at which each class takes its first principal loss.",
+  "section": "deal",
+  "priority": 3,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-1_oc_vs_target",
+  "title": "2024-1: projected OC vs target, by scenario (estimates)",
+  "table": "tables/ex_2024-1_projection.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "line x=distribution_date y=oc,oc_target series=scenario",
+  "deck": false,
+  "takeaway": "OC at or below target means residual cash is withheld and all excess cash pays down notes.",
+  "section": "deal",
+  "priority": 1,
+  "format": {
+   "pool_end": "usd",
+   "notes_end": "usd",
+   "oc": "usd",
+   "oc_target": "usd",
+   "residual": "usd",
+   "net_loss": "usd",
+   "gross_co": "usd",
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-1_class_balances",
+  "title": "2024-1: projected note balances, base case (estimate)",
+  "table": "tables/ex_2024-1_class_balances_base.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "area x=distribution_date y=balance series=class",
+  "deck": false,
+  "takeaway": "Sequential principal retires senior classes first; the junior classes stay outstanding longest.",
+  "format": {
+   "balance": "usd"
+  }
+ },
+ {
+  "id": "2024-1_lifetime_cnl_methods",
+  "title": "2024-1: lifetime CNL by method and scenario (estimates)",
+  "table": "tables/ex_2024-1_lifetime_cnl_methods.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "bar x=method y=lifetime_cnl",
+  "deck": false,
+  "takeaway": "The base lifetime CNL is compared here with the alternative curve, run-rate and stress cases."
+ },
+ {
+  "id": "2024-1_residual_cash",
+  "title": "2024-1: projected monthly residual cash, by scenario (estimate)",
+  "table": "tables/ex_2024-1_projection.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "bar x=distribution_date y=residual series=scenario",
+  "deck": false,
+  "takeaway": "Residual cash resumes once OC reaches target; higher losses delay or remove it. The calibrated base still over-states residual cash in the near-term check (near_term_check_summary.csv).",
+  "section": "deal",
+  "priority": 2,
+  "format": {
+   "pool_end": "usd",
+   "notes_end": "usd",
+   "oc": "usd",
+   "oc_target": "usd",
+   "residual": "usd",
+   "net_loss": "usd",
+   "gross_co": "usd",
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-5_cnl_vs_breakeven",
+  "title": "2024-5: projected CNL path by scenario vs break-even lines (estimates)",
+  "table": "tables/ex_2024-5_cnl_vs_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "line x=distribution_date y=cnl series=series",
+  "deck": false,
+  "takeaway": "Break-even lines mark the lifetime CNL at which each class takes its first principal loss.",
+  "section": "deal",
+  "priority": 3,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-5_oc_vs_target",
+  "title": "2024-5: projected OC vs target, by scenario (estimates)",
+  "table": "tables/ex_2024-5_projection.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "line x=distribution_date y=oc,oc_target series=scenario",
+  "deck": false,
+  "takeaway": "OC at or below target means residual cash is withheld and all excess cash pays down notes.",
+  "section": "deal",
+  "priority": 1,
+  "format": {
+   "pool_end": "usd",
+   "notes_end": "usd",
+   "oc": "usd",
+   "oc_target": "usd",
+   "residual": "usd",
+   "net_loss": "usd",
+   "gross_co": "usd",
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-5_class_balances",
+  "title": "2024-5: projected note balances, base case (estimate)",
+  "table": "tables/ex_2024-5_class_balances_base.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "area x=distribution_date y=balance series=class",
+  "deck": false,
+  "takeaway": "Sequential principal retires senior classes first; the junior classes stay outstanding longest.",
+  "format": {
+   "balance": "usd"
+  }
+ },
+ {
+  "id": "2024-5_lifetime_cnl_methods",
+  "title": "2024-5: lifetime CNL by method and scenario (estimates)",
+  "table": "tables/ex_2024-5_lifetime_cnl_methods.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "bar x=method y=lifetime_cnl",
+  "deck": false,
+  "takeaway": "The base lifetime CNL is compared here with the alternative curve, run-rate and stress cases."
+ },
+ {
+  "id": "2025-1_cnl_vs_breakeven",
+  "title": "2025-1: projected CNL path by scenario vs break-even lines (estimates)",
+  "table": "tables/ex_2025-1_cnl_vs_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "line x=distribution_date y=cnl series=series",
+  "deck": false,
+  "takeaway": "Break-even lines mark the lifetime CNL at which each class takes its first principal loss.",
+  "section": "deal",
+  "priority": 3,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2025-1_oc_vs_target",
+  "title": "2025-1: projected OC vs target, by scenario (estimates)",
+  "table": "tables/ex_2025-1_projection.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "line x=distribution_date y=oc,oc_target series=scenario",
+  "deck": false,
+  "takeaway": "OC at or below target means residual cash is withheld and all excess cash pays down notes.",
+  "section": "deal",
+  "priority": 1,
+  "format": {
+   "pool_end": "usd",
+   "notes_end": "usd",
+   "oc": "usd",
+   "oc_target": "usd",
+   "residual": "usd",
+   "net_loss": "usd",
+   "gross_co": "usd",
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2025-1_class_balances",
+  "title": "2025-1: projected note balances, base case (estimate)",
+  "table": "tables/ex_2025-1_class_balances_base.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "area x=distribution_date y=balance series=class",
+  "deck": false,
+  "takeaway": "Sequential principal retires senior classes first; the junior classes stay outstanding longest.",
+  "format": {
+   "balance": "usd"
+  }
+ },
+ {
+  "id": "2025-1_lifetime_cnl_methods",
+  "title": "2025-1: lifetime CNL by method and scenario (estimates)",
+  "table": "tables/ex_2025-1_lifetime_cnl_methods.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "bar x=method y=lifetime_cnl",
+  "deck": false,
+  "takeaway": "The base lifetime CNL is compared here with the alternative curve, run-rate and stress cases."
+ },
+ {
+  "id": "2025-1_residual_cash",
+  "title": "2025-1: projected monthly residual cash, by scenario (estimate)",
+  "table": "tables/ex_2025-1_projection.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "bar x=distribution_date y=residual series=scenario",
+  "deck": false,
+  "takeaway": "Residual cash resumes once OC reaches target; higher losses delay or remove it. The calibrated base still over-states residual cash in the near-term check (near_term_check_summary.csv).",
+  "section": "deal",
+  "priority": 2,
+  "format": {
+   "pool_end": "usd",
+   "notes_end": "usd",
+   "oc": "usd",
+   "oc_target": "usd",
+   "residual": "usd",
+   "net_loss": "usd",
+   "gross_co": "usd",
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "2024-1_oc_gap",
+  "title": "2024-1: OC minus target, reported history and projection by scenario (estimates; scenario 'reported' is actual)",
+  "table": "tables/ex_2024-1_oc_gap.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "line x=distribution_date y=oc_gap series=scenario",
+  "deck": false,
+  "takeaway": "Residual cash resumes in the month the OC gap returns to zero; the calibrated base still over-states near-term residual cash in the back-check (near_term_check_summary.csv).",
+  "column_nature": {
+   "oc": "reported",
+   "oc_target": "reported",
+   "oc_gap": "reported",
+   "residual_cash": "reported"
+  },
+  "section": "deal",
+  "priority": 2,
+  "format": {
+   "oc_gap": "usd",
+   "residual_cash": "usd",
+   "oc": "usd",
+   "oc_target": "usd"
+  }
+ },
+ {
+  "id": "2025-1_oc_gap",
+  "title": "2025-1: OC minus target, reported history and projection by scenario (estimates; scenario 'reported' is actual)",
+  "table": "tables/ex_2025-1_oc_gap.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "line x=distribution_date y=oc_gap series=scenario",
+  "deck": false,
+  "takeaway": "Residual cash resumes in the month the OC gap returns to zero; the calibrated base still over-states near-term residual cash in the back-check (near_term_check_summary.csv).",
+  "column_nature": {
+   "oc": "reported",
+   "oc_target": "reported",
+   "oc_gap": "reported",
+   "residual_cash": "reported"
+  },
+  "section": "deal",
+  "priority": 2,
+  "format": {
+   "oc_gap": "usd",
+   "residual_cash": "usd",
+   "oc": "usd",
+   "oc_target": "usd"
+  }
+ },
+ {
+  "id": "position2_cashflows",
+  "title": "2025-1 E: projected monthly cash by scenario (estimate)",
+  "table": "tables/ex_position2_cashflows.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:2",
+  "chart": "bar x=distribution_date y=total_cash series=scenario",
+  "deck": false,
+  "takeaway": "Expected cash is shown per scenario; closed positions are reported separately as cash received.",
+  "section": "position",
+  "priority": 1,
+  "format": {
+   "interest": "usd",
+   "principal": "usd",
+   "residual_cash": "usd",
+   "total_cash": "usd",
+   "balance_end": "usd"
+  }
+ },
+ {
+  "id": "position3_cashflows",
+  "title": "2025-1 Residual: projected monthly cash by scenario (estimate)",
+  "table": "tables/ex_position3_cashflows.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "bar x=distribution_date y=total_cash series=scenario",
+  "deck": false,
+  "takeaway": "Expected cash is shown per scenario; closed positions are reported separately as cash received.",
+  "section": "position",
+  "priority": 1,
+  "format": {
+   "interest": "usd",
+   "principal": "usd",
+   "residual_cash": "usd",
+   "total_cash": "usd",
+   "balance_end": "usd"
+  }
+ },
+ {
+  "id": "position4_cashflows",
+  "title": "2024-5 C: projected monthly cash by scenario (estimate)",
+  "table": "tables/ex_position4_cashflows.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:4",
+  "chart": "bar x=distribution_date y=total_cash series=scenario",
+  "deck": false,
+  "takeaway": "Expected cash is shown per scenario; closed positions are reported separately as cash received.",
+  "section": "position",
+  "priority": 1,
+  "format": {
+   "interest": "usd",
+   "principal": "usd",
+   "residual_cash": "usd",
+   "total_cash": "usd",
+   "balance_end": "usd"
+  }
+ },
+ {
+  "id": "position6_cashflows",
+  "title": "2024-1 D: projected monthly cash by scenario (estimate)",
+  "table": "tables/ex_position6_cashflows.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:6",
+  "chart": "bar x=distribution_date y=total_cash series=scenario",
+  "deck": false,
+  "takeaway": "Expected cash is shown per scenario; closed positions are reported separately as cash received.",
+  "section": "position",
+  "priority": 1,
+  "format": {
+   "interest": "usd",
+   "principal": "usd",
+   "residual_cash": "usd",
+   "total_cash": "usd",
+   "balance_end": "usd"
+  }
+ },
+ {
+  "id": "position7_cashflows",
+  "title": "2024-1 Residual: projected monthly cash by scenario (estimate)",
+  "table": "tables/ex_position7_cashflows.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "bar x=distribution_date y=total_cash series=scenario",
+  "deck": false,
+  "takeaway": "Expected cash is shown per scenario; closed positions are reported separately as cash received.",
+  "section": "position",
+  "priority": 1,
+  "format": {
+   "interest": "usd",
+   "principal": "usd",
+   "residual_cash": "usd",
+   "total_cash": "usd",
+   "balance_end": "usd"
+  }
+ },
+ {
+  "id": "position2_breakeven",
+  "title": "2025-1 E: break-even lifetime CNL vs base, downside and severe (estimates)",
+  "table": "tables/ex_position2_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:2",
+  "chart": "bar x=label y=cnl",
+  "deck": false,
+  "takeaway": "The break-even bar shows how far lifetime CNL can rise above the base before this position takes its first loss or loses its cash.",
+  "section": "position",
+  "priority": 2,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "position3_breakeven",
+  "title": "2025-1 Residual: break-even lifetime CNL vs base, downside and severe (estimates)",
+  "table": "tables/ex_position3_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "bar x=label y=cnl",
+  "deck": false,
+  "takeaway": "The break-even bar shows how far lifetime CNL can rise above the base before this position takes its first loss or loses its cash.",
+  "section": "position",
+  "priority": 2,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "position4_breakeven",
+  "title": "2024-5 C: break-even lifetime CNL vs base, downside and severe (estimates)",
+  "table": "tables/ex_position4_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:4",
+  "chart": "bar x=label y=cnl",
+  "deck": false,
+  "takeaway": "The break-even bar shows how far lifetime CNL can rise above the base before this position takes its first loss or loses its cash.",
+  "section": "position",
+  "priority": 2,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "position6_breakeven",
+  "title": "2024-1 D: break-even lifetime CNL vs base, downside and severe (estimates)",
+  "table": "tables/ex_position6_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:6",
+  "chart": "bar x=label y=cnl",
+  "deck": false,
+  "takeaway": "The break-even bar shows how far lifetime CNL can rise above the base before this position takes its first loss or loses its cash.",
+  "section": "position",
+  "priority": 2,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "position7_breakeven",
+  "title": "2024-1 Residual: break-even lifetime CNL vs base, downside and severe (estimates)",
+  "table": "tables/ex_position7_breakeven.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "bar x=label y=cnl",
+  "deck": false,
+  "takeaway": "The break-even bar shows how far lifetime CNL can rise above the base before this position takes its first loss or loses its cash.",
+  "section": "position",
+  "priority": 2,
+  "format": {
+   "cnl": "pct"
+  }
+ },
+ {
+  "id": "position3_residual_pv",
+  "title": "2025-1 Residual: remaining residual cash discounted at 10/15/20% hurdles, by scenario (illustrative estimate)",
+  "table": "tables/ex_position3_pv.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "bar x=scenario y=pv_remaining series=hurdle_rate",
+  "deck": false,
+  "takeaway": "This is illustrative discounting of projected cash, not a price: the 3-month-window case shows how much of the value depends on the loss-rate window, and the hurdle rate is the PM's choice.",
+  "format": {
+   "hurdle_rate": "pct",
+   "undiscounted_remaining": "usd",
+   "pv_remaining": "usd"
+  },
+  "section": "position",
+  "priority": 3
+ },
+ {
+  "id": "position7_residual_pv",
+  "title": "2024-1 Residual: remaining residual cash discounted at 10/15/20% hurdles, by scenario (illustrative estimate)",
+  "table": "tables/ex_position7_pv.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "bar x=scenario y=pv_remaining series=hurdle_rate",
+  "deck": false,
+  "takeaway": "This is illustrative discounting of projected cash, not a price: the 3-month-window case shows how much of the value depends on the loss-rate window, and the hurdle rate is the PM's choice.",
+  "format": {
+   "hurdle_rate": "pct",
+   "undiscounted_remaining": "usd",
+   "pv_remaining": "usd"
+  },
+  "section": "position",
+  "priority": 3
+ },
+ {
+  "id": "position3_runrate_window",
+  "title": "2025-1 Residual: residual cash if the base loss rate uses the trailing 6, 3 or 1 month window (estimates)",
+  "table": "tables/ex_position3_runrate_window.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "bar x=trailing_window_months y=residual_cash_remaining series=scenario",
+  "deck": false,
+  "takeaway": "A shorter loss-rate window raises projected losses, delays the first residual cash and lowers remaining cash; the 6-month window used in the base is the most favourable of the three for the residuals.",
+  "format": {
+   "monthly_gross_co_rate": "pct",
+   "net_losses_next6": "usd",
+   "months_until_residual_cash": "int",
+   "residual_cash_remaining": "usd"
+  },
+  "section": "position",
+  "priority": 3
+ },
+ {
+  "id": "position7_runrate_window",
+  "title": "2024-1 Residual: residual cash if the base loss rate uses the trailing 6, 3 or 1 month window (estimates)",
+  "table": "tables/ex_position7_runrate_window.csv",
+  "script": "scripts/analysis/cashflow/05_exhibits.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "bar x=trailing_window_months y=residual_cash_remaining series=scenario",
+  "deck": false,
+  "takeaway": "A shorter loss-rate window raises projected losses, delays the first residual cash and lowers remaining cash; the 6-month window used in the base is the most favourable of the three for the residuals.",
+  "format": {
+   "monthly_gross_co_rate": "pct",
+   "net_losses_next6": "usd",
+   "months_until_residual_cash": "int",
+   "residual_cash_remaining": "usd"
+  },
+  "section": "position",
+  "priority": 3
+ },
+ {
+  "id": "collateral_outlook",
+  "title": "Collateral outlook, next 6 months vs last 6, base and downside (estimates; 60+ DQ direction is a seasonal proxy)",
+  "table": "tables/collateral_outlook.csv",
+  "script": "scripts/analysis/cashflow/11_collateral_outlook.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=deal,scenario,last6_net_loss,next6_net_loss,next6_vs_last6,last6_annualized_nl_rate,next6_annualized_nl_rate,dq60_now,dq60_proxy_after_6m,dq60_direction_next6",
+  "deck": false,
+  "takeaway": "Net losses fall in dollars in the base case only because the pools amortize: the annualized loss rate is higher than in the last 6 months, more so in the downside, and the 60+ DQ direction is a seasonal proxy, not a model output.",
+  "column_nature": {
+   "last6_net_loss": "reported",
+   "last6_annualized_nl_rate": "reported",
+   "dq60_start_last6": "reported",
+   "dq60_now": "reported",
+   "dq60_change_last6_actual": "reported",
+   "dq60_change_last6_seasonal_median": "proxy",
+   "dq60_change_next6_seasonal_median": "proxy",
+   "dq60_proxy_after_6m": "proxy",
+   "dq60_direction_next6": "proxy",
+   "pool_now": "reported"
+  },
+  "format": {
+   "last6_net_loss": "usd",
+   "next6_net_loss": "usd",
+   "next6_vs_last6": "mult",
+   "last6_annualized_nl_rate": "pct",
+   "next6_annualized_nl_rate": "pct",
+   "pool_now": "usd",
+   "pool_after_6m": "usd",
+   "dq60_start_last6": "pct",
+   "dq60_now": "pct",
+   "dq60_change_last6_actual": "pct",
+   "dq60_change_last6_seasonal_median": "pct",
+   "dq60_change_next6_seasonal_median": "pct",
+   "dq60_proxy_after_6m": "pct"
+  },
+  "section": "outlook",
+  "priority": 1,
+  "step": 1
+ },
+ {
+  "id": "collateral_outlook_seasonal",
+  "title": "60+ DQ, seasonal proxy path (not a model output; projected losses have no seasonal shape)",
+  "table": "tables/collateral_outlook_monthly.csv",
+  "script": "scripts/analysis/cashflow/11_collateral_outlook.py",
+  "nature": "proxy",
+  "scope": "portfolio",
+  "chart": "line x=distribution_date y=dq60_proxy_level series=deal",
+  "deck": false,
+  "takeaway": "The seasonal history points to 60+ DQ rising into early 2027 and easing from March; the projected losses carry a seasonal level from the same index.",
+  "column_nature": {
+   "seasonal_dq60_mom_median": "proxy",
+   "seasonal_nl_rate_mom_median": "proxy",
+   "dq60_proxy_level": "proxy",
+   "seasonal_n_obs": "reported"
+  },
+  "format": {
+   "net_loss": "usd",
+   "pool_beg": "usd",
+   "annualized_nl_rate": "pct",
+   "seasonal_dq60_mom_median": "pct",
+   "seasonal_nl_rate_mom_median": "pct",
+   "dq60_proxy_level": "pct"
+  },
+  "section": "outlook",
+  "priority": 3,
+  "step": 1
+ },
+ {
+  "id": "hindcast_credibility",
+  "title": "Credibility: hindcast ratio of predicted to actual CNL added over 6 months (run-rate, portfolio ages 22/26/34)",
+  "table": "tables/hindcast_credibility.csv",
+  "script": "scripts/analysis/cashflow/07_hindcast.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "The calibrated base is close to unbiased for October-December origins (the current origin season), but overshoots for other origin months and under-predicts slightly at 12 months.",
+  "section": "outlook",
+  "priority": 3,
+  "step": 1
+ },
+ {
+  "id": "deal_oc_es_path",
+  "title": "Per deal, next 6 months: OC vs target, excess spread vs net loss rate, first residual-cash month (estimates)",
+  "table": "tables/deal_oc_es_path.csv",
+  "script": "scripts/analysis/cashflow/11_collateral_outlook.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "line x=distribution_date y=oc_gap series=deal,scenario",
+  "deck": false,
+  "takeaway": "OC reaches its target first in the base case and later or not at all in the downside; excess spread must outrun annualized net losses for OC to rebuild.",
+  "format": {
+   "oc": "usd",
+   "oc_target": "usd",
+   "oc_gap": "usd",
+   "residual_cash": "usd",
+   "net_loss": "usd",
+   "annualized_nl_rate": "pct",
+   "excess_spread_annualized": "pct"
+  },
+  "section": "outlook",
+  "priority": 3,
+  "step": 2
+ },
+ {
+  "id": "deal_oc_summary",
+  "title": "Per deal after 6 months: OC vs target, excess spread vs net loss rate, first residual month; base and downside (estimates)",
+  "table": "tables/deal_oc_es_summary.csv",
+  "script": "scripts/analysis/cashflow/11_collateral_outlook.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=deal,scenario,oc_after_6m,oc_target_after_6m,oc_gap_after_6m,avg_excess_spread,avg_nl_rate,first_residual_month",
+  "deck": false,
+  "takeaway": "The 2024-1 OC stays below its target through the next 6 months in both cases; 2024-5 and 2025-1 are at target in the base case and 2024-5 slips just below it in the downside.",
+  "format": {
+   "oc_after_6m": "usd",
+   "oc_target_after_6m": "usd",
+   "oc_gap_after_6m": "usd",
+   "avg_excess_spread": "pct",
+   "avg_nl_rate": "pct"
+  },
+  "section": "outlook",
+  "priority": 1,
+  "step": 2
+ },
+ {
+  "id": "residual_release_timing",
+  "title": "Months until residual cash resumes and remaining residual cash, by deal and scenario (estimates)",
+  "table": "tables/residual_oc_release.csv",
+  "script": "scripts/analysis/cashflow/09_residual_tables.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=deal,scenario,months_until_residual_cash,first_release_date,residual_cash_next6,residual_cash_remaining",
+  "deck": false,
+  "takeaway": "The 2025-1 residual cash resumes within the first month in the base case and the 2024-1 residual cash only after a long delay; the downside withholds 2025-1 cash for longer and 2024-1 cash entirely.",
+  "format": {
+   "oc_now": "usd",
+   "oc_target_now": "usd",
+   "residual_cash_next6": "usd",
+   "residual_cash_remaining": "usd"
+  },
+  "section": "outlook",
+  "priority": 3,
+  "step": 2
+ },
+ {
+  "id": "calibration_factor",
+  "title": "Calibration of the base loss level: bias factor by hindcast subset, and the calibrated hindcast validation rows",
+  "table": "tables/calibration_factor.csv",
+  "script": "scripts/analysis/cashflow/07_hindcast.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "The selected factor is the hindcast ratio of actual to predicted CNL added for origins in the same season as the current distribution; other subsets are shown for comparison."
+ },
+ {
+  "id": "seasonal_origin_bias",
+  "title": "Hindcast bias factor by origin month: raw run-rate vs total-preserving re-timing vs deseasonalized run-rate",
+  "table": "tables/seasonal_origin_bias.csv",
+  "script": "scripts/analysis/cashflow/07_hindcast.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "line x=origin_month y=factor series=method",
+  "deck": false,
+  "takeaway": "The raw run-rate under-predicts most for origins in the second half of the year; deseasonalizing narrows the spread across origin months."
+ },
+ {
+  "id": "calibration_effect_deal",
+  "title": "Calibration effect per deal: lifetime CNL, next-6-month losses and residual cash, previous vs calibrated base",
+  "table": "tables/calibration_effect_deal.csv",
+  "script": "scripts/analysis/cashflow/12_calibration_effect.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "Calibration raises projected lifetime CNL for every deal and lowers the residual cash that the base case expects.",
+  "format": {
+   "lifetime_cnl_before": "pct",
+   "lifetime_cnl_after": "pct",
+   "lifetime_cnl_change_pts": "pct"
+  }
+ },
+ {
+  "id": "calibration_effect_position",
+  "title": "Calibration effect per position: cash, principal loss and break-even multiple, previous vs calibrated base",
+  "table": "tables/calibration_effect_position.csv",
+  "script": "scripts/analysis/cashflow/12_calibration_effect.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "Calibration leaves break-even CNLs unchanged but shrinks each break-even multiple because the base lifetime CNL is higher."
+ },
+ {
+  "id": "near_term_check",
+  "title": "Near-term back-check from each of the last origin months: residual cash and net loss error, previous vs calibrated base",
+  "table": "tables/near_term_check_summary.csv",
+  "script": "scripts/analysis/cashflow/10_near_term_check.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table",
+  "deck": false,
+  "takeaway": "Calibration cuts the near-term over-statement of residual cash, but the 2025-1 base still under-predicts net losses in the back-check."
+ }
+]

@@ -1,0 +1,35 @@
+assumption,base,downside,severe,section,2024-1,2024-5,2025-1
+remaining net losses (multiplier),1.00x calibrated run-rate (BASE = central expected case),1.25x of base,1.50x of base,scenario,,,
+loss level calibration (bias factor),"x1.156 on projected gross charge-offs in every month. Basis: hindcast on 2022-23 deals, origin Oct-Dec, ages 16-36, 6-month horizon, n=57: sum(actual CNL added) / sum(predicted CNL added) of the deseasonalized run-rate (calibration_factor.csv)","same factor, then x1.25","same factor, then x1.5",scenario,,,
+seasonal shape of projected losses,"Calendar-month level from collateral's seasonality_index.csv (median month-on-month change in annualized net loss rate, de-trended and cumulated). The trailing-6M run-rate is divided by its window's seasonal multiplier and each projected month takes its own (a level and timing effect, not total-preserving; justified by seasonal_origin_bias.csv)",same,same,scenario,,,
+recovery rate on gross charge-offs,"trailing 6M, lagged 1M (per deal, see below)",x0.8,x0.8,scenario,,,
+recovery lag (months),"1 (assumption, a proxy: the monthly data cannot identify the lag and a cumulative fit prefers 0-1 months; sensitivity in lag_residual_delta.csv)",2,2,scenario,,,
+"previous base (scenarios base_uncalibrated, downside_uncalibrated, severe_uncalibrated)","raw trailing-6M run-rate: no bias factor, no seasonal level. Kept for traceability; it under-predicted losses in the hindcast",,,scenario,,,
+prepayment (SMM),"calibrated last 3M, held constant",same,same,scenario,,,
+interest yield,current WA APR x trailing 3M realization,same,same,scenario,,,
+clean-up call (5% of cutoff pool),exercised if it retires all notes (assumption; no-call sensitivities kept),same,same (if it retires notes),scenario,,,
+loss timing curve (alternative only),"ALTERNATIVE (scenario alt_method, uncalibrated) = Annex A recent-regime curve (2022-1..2023-1, to month 41) + mature tail, tail loss rate after month 56, scaled to CNL to date",same,same,scenario,,,
+"tail net loss rate after month 56 (monthly, on pool)",0.010290,x multiplier,x multiplier,scenario,,,
+abs_equivalent,,,,calibrated per deal (estimate),0.004248180975564751,0.007599886408492985,0.007990378157971469
+annexa_abs_median_same_age,,,,calibrated per deal (estimate),0.0129,0.0146,0.0166
+as_of,,,,calibrated per deal (estimate),2026-11-16,2026-11-16,2026-11-16
+clean_up_call_pct,,,,calibrated per deal (estimate),0.05,0.05,0.05
+clean_up_call_pool_usd,,,,calibrated per deal (estimate),35115780.2085,48814766.718,72456340.724
+cpr_equivalent,,,,calibrated per deal (estimate),0.05770510026267428,0.10695832885475454,0.1093240007505265
+fee_collections_pct_pool,,,,calibrated per deal (estimate),0.00015907700243880736,0.00015818877005607899,0.00012970655391561197
+gross_co_monthly_rate_6m,,,,calibrated per deal (estimate),0.02017467766064281,0.015191147796957639,0.01414661359022707
+interest_realization,,,,calibrated per deal (estimate),0.908528239188333,0.9163665096233253,0.9174471966836789
+misc_fees_monthly,,,,calibrated per deal (estimate),5364.6483333333335,8970.851666666667,14381.81833333333
+months_seasoned,,,,calibrated per deal (estimate),34,26,22
+oc_floor_usd,,,,calibrated per deal (estimate),10534734.062549999,14644430.0154,21736902.2172
+oc_target_pct,,,,calibrated per deal (estimate),0.1265,0.1185,0.12
+other_inflows_pct_pool,,,,calibrated per deal (estimate),0.00042652204906972624,0.0004878967365718782,0.0002539259841261606
+recovery_fee_rate,,,,calibrated per deal (estimate),0.16275538892861688,0.13237420729742927,0.12425515488521013
+recovery_lag_months,,,,calibrated per deal (estimate),1,1,1
+recovery_rate_6m_lagged,,,,calibrated per deal (estimate),0.2771558792169286,0.3747850310096258,0.38833569698823556
+recovery_rate_cum_reported,,,,calibrated per deal (estimate),0.3139654869854614,0.37603761362236815,0.3844086878247638
+reserve_required,,,,calibrated per deal (estimate),7023156.0417,9762953.343600001,14491268.1448
+servicing_fee_pct,,,,calibrated per deal (estimate),0.03,0.03,0.03
+smm_calibrated,,,,calibrated per deal (estimate),0.0049408367408823465,0.009382542918596595,0.009601488093673402
+wa_apr,,,,calibrated per deal (estimate),0.22440000000000002,0.21420000000000003,0.2118
+wa_remaining_term,,,,calibrated per deal (estimate),45.25,52.61,54.91

@@ -1,0 +1,768 @@
+[
+ {
+  "id": "position_status",
+  "title": "Position status: balance, factor, cash received",
+  "table": "tables/position_status.csv",
+  "script": "scripts/analysis/credit-risk/01_position_status.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,face_held,balance_held,note_factor,coupon,cash_period,cash_last6m,cash_since_closing,status",
+  "deck": false,
+  "takeaway": "Two of seven positions are Repaid; the two residuals and three notes remain."
+ },
+ {
+  "id": "concentration_exposure",
+  "title": "Current note exposure by deal",
+  "table": "tables/concentration.csv",
+  "script": "scripts/analysis/credit-risk/05_concentration.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "bar x=bucket y=share_of_current_balance filter=dimension:deal",
+  "deck": false,
+  "takeaway": "Note exposure is concentrated in 2024-5 and 2024-1; residuals carry no note balance and every position is Exeter subprime auto."
+ },
+ {
+  "id": "pool_mix_vs_peers",
+  "title": "Pool mix at cutoff vs peer median",
+  "table": "tables/pool_mix.csv",
+  "script": "scripts/analysis/credit-risk/05_concentration.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table cols=deal,wa_apr,used_pct,fico_lt540_pct,top_state,top_state_pct,top3_state_pct,top_make_pct,term_73plus_pct",
+  "deck": false,
+  "takeaway": "Texas is the largest state in every pool and the newer 2025-1 pool is more concentrated there than the older ones."
+ },
+ {
+  "id": "platform_by_vintage",
+  "title": "Platform signals: newer vintages at the same seasoning",
+  "table": "tables/platform_signals_by_vintage.csv",
+  "script": "scripts/analysis/credit-risk/05_concentration.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "line x=months_seasoned y=cnl_ratio series=vintage",
+  "deck": false,
+  "takeaway": "Median cumulative net loss at the same age is lower for newer vintages, though only a few 2026 deals have reached 6 months."
+ },
+ {
+  "id": "ratings_ce_buildup",
+  "title": "Ratings at issuance and CE built up since closing",
+  "table": "tables/ratings_at_issuance.csv",
+  "script": "scripts/analysis/credit-risk/04_ratings.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,moodys,fitch,ce_closing,ce_now,ce_build_x_closing,judgement_typical_multiple",
+  "deck": false,
+  "column_nature": {
+   "moodys": "reported",
+   "fitch": "reported",
+   "ce_closing": "reported",
+   "ce_now": "reported",
+   "ce_build_x_closing": "reported",
+   "judgement_typical_multiple": "estimate"
+  },
+  "takeaway": "Credit enhancement has roughly doubled or more since closing for each outstanding rated class; the typical-multiple column is judgement and no post-issuance rating actions are in the data.",
+  "format": {
+   "ce_closing": "pct",
+   "ce_now": "pct",
+   "ce_build_x_closing": "mult",
+   "judgement_typical_multiple": "mult"
+  }
+ },
+ {
+  "id": "protection_now",
+  "title": "Structural protection today",
+  "table": "tables/protection_now.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,ce_now,ce_closing,ce_6m_ago,oc_gap,months_below_target,reserve_end,interest_carryover_now,dq_trigger_headroom,months_to_clean_up_call_est",
+  "deck": false,
+  "column_nature": {
+   "months_to_clean_up_call_est": "estimate",
+   "dq_trigger_headroom": "proxy",
+   "clean_up_call_pool": "reported"
+  },
+  "takeaway": "Only 2024-1 is below its OC target; no deal has used its reserve or shown interest carryover.",
+  "format": {
+   "oc_gap": "usd",
+   "ce_now": "pct",
+   "ce_closing": "pct",
+   "ce_6m_ago": "pct",
+   "dq_trigger_headroom": "pct",
+   "months_to_clean_up_call_est": "int",
+   "months_below_target": "int"
+  },
+  "section": "monitor",
+  "priority": 3
+ },
+ {
+  "id": "oc_vs_target_2024_1",
+  "title": "2024-1 OC vs target and residual cash",
+  "table": "tables/oc_history.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "deal:2024-1",
+  "chart": "line x=months_seasoned y=oc_gap series=deal filter=deal:2024-1",
+  "deck": false,
+  "takeaway": "2024-1 slipped below its OC target in the last two distributions after residual cash had already collapsed.",
+  "format": {
+   "oc_gap": "usd"
+  },
+  "section": "deal",
+  "priority": 2
+ },
+ {
+  "id": "oc_vs_target_2025_1",
+  "title": "2025-1 OC vs target",
+  "table": "tables/oc_history.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "deal:2025-1",
+  "chart": "line x=months_seasoned y=oc_amount,oc_target series=deal filter=deal:2025-1",
+  "deck": false,
+  "takeaway": "2025-1 holds OC at target, so residual cash keeps flowing.",
+  "section": "deal",
+  "priority": 2
+ },
+ {
+  "id": "oc_vs_target_2024_5",
+  "title": "2024-5 OC vs target",
+  "table": "tables/oc_history.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "deal:2024-5",
+  "chart": "line x=months_seasoned y=oc_amount,oc_target series=deal filter=deal:2024-5",
+  "deck": false,
+  "takeaway": "2024-5 holds OC at target with no reserve draws.",
+  "section": "deal",
+  "priority": 2
+ },
+ {
+  "id": "oc_vs_target_2024_2",
+  "title": "2024-2 OC vs target",
+  "table": "tables/oc_history.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "deal:2024-2",
+  "chart": "line x=months_seasoned y=oc_amount,oc_target series=deal filter=deal:2024-2",
+  "deck": false,
+  "takeaway": "2024-2 holds OC at target; our Class B position is already repaid.",
+  "section": "deal",
+  "priority": 2
+ },
+ {
+  "id": "ce_history_held_classes",
+  "title": "Credit enhancement history of held classes",
+  "table": "tables/ce_history.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "line x=months_seasoned y=credit_enhancement series=class",
+  "deck": false,
+  "takeaway": "Hard credit enhancement rises steadily for every held class as senior notes amortize."
+ },
+ {
+  "id": "residual_cash_last6",
+  "title": "Residual cash, last 6 distributions",
+  "table": "tables/residual_cash_last6.csv",
+  "script": "scripts/analysis/credit-risk/02_structural_protection.py",
+  "nature": "reported",
+  "scope": "position:7",
+  "chart": "bar x=distribution_date y=residual_cash series=deal filter=deal:2024-1",
+  "deck": false,
+  "takeaway": "The 2024-1 residual cash stream collapsed one distribution before OC fell below target.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "coverage_multiples",
+  "title": "Loss coverage: break-even multiple (headline) and CE proxy",
+  "table": "tables/coverage_multiples.csv",
+  "script": "scripts/analysis/credit-risk/03_loss_coverage.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "bar x=cls y=multiple_lower_bound,proxy_ce_multiple",
+  "deck": true,
+  "column_nature": {
+   "breakeven_multiple": "estimate",
+   "multiple_lower_bound": "estimate",
+   "breakeven_cnl": "estimate",
+   "base_lifetime_cnl": "estimate",
+   "proxy_ce_multiple": "proxy",
+   "judgement_typical_multiple": "estimate",
+   "cnl_to_date": "reported",
+   "ce_now": "reported",
+   "remaining_loss_multiple": "estimate"
+  },
+  "takeaway": "The 2025-1 E and 2024-1 D classes each have only a thin margin between base lifetime losses and the loss level that first impairs them, while 2024-5 C shows no principal loss in any tested case; typical multiples are judgement.",
+  "format": {
+   "breakeven_multiple": "mult",
+   "multiple_lower_bound": "mult",
+   "proxy_ce_multiple": "mult",
+   "judgement_typical_multiple": "mult",
+   "remaining_loss_multiple": "mult",
+   "breakeven_multiple_downside_recoveries": "mult",
+   "proxy_vs_typical": "mult",
+   "cnl_to_date": "pct",
+   "base_lifetime_cnl": "pct",
+   "breakeven_cnl": "pct",
+   "ce_now": "pct",
+   "max_cnl_tested": "pct",
+   "headroom_cnl_pts": "pct",
+   "base_remaining_loss_pct_current_pool": "pct",
+   "excess_spread_cover": "mult",
+   "downside_multiple": "mult",
+   "severe_multiple": "mult",
+   "downside_remaining_loss_multiple": "mult",
+   "severe_remaining_loss_multiple": "mult",
+   "downside_lifetime_cnl": "pct",
+   "severe_lifetime_cnl": "pct"
+  },
+  "section": "outlook",
+  "priority": 3
+ },
+ {
+  "id": "residual_sensitivity",
+  "title": "Residual cash: received vs projected, and loss sensitivity",
+  "table": "tables/residual_sensitivity.csv",
+  "script": "scripts/analysis/credit-risk/03_loss_coverage.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "bar x=deal y=projected_remaining_base,projected_remaining_downside,projected_remaining_severe series=scenario",
+  "deck": false,
+  "column_nature": {
+   "cash_to_date": "reported",
+   "cash_last6m": "reported"
+  },
+  "takeaway": "The 2024-1 residual loses all of its projected cash under the downside, and the 2025-1 residual keeps only about a third of its base cash there.",
+  "format": {
+   "halfcash_breakeven_multiple": "mult",
+   "zero_cash_breakeven_multiple": "mult",
+   "downside_remaining_pct_of_base": "pct",
+   "severe_remaining_pct_of_base": "pct",
+   "cash_to_date_pct_of_lifetime_base": "pct",
+   "halfcash_breakeven_cnl": "pct"
+  }
+ },
+ {
+  "id": "watchlist",
+  "title": "Watchlist: named thresholds, current values, status",
+  "table": "tables/watchlist.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,metric,current,threshold,headroom,status",
+  "deck": true,
+  "column_nature": {
+   "threshold": "estimate",
+   "near_band": "estimate",
+   "headroom": "estimate"
+  },
+  "takeaway": "Break-even thresholds are tied to cashflow's downside and severe cases and the rest are our judgement; the 2024-1 positions have breached triggers and the 2025-1 positions are near.",
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num",
+   "near_band": "num"
+  },
+  "section": "outlook",
+  "priority": 3
+ },
+ {
+  "id": "position_calls",
+  "title": "Position calls from the watchlist rule",
+  "table": "tables/position_calls.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,call,breached,near",
+  "deck": false,
+  "takeaway": "Two positions are Repaid, one is Stable, three are on Watch and the 2024-1 residual is the one Warning."
+ },
+ {
+  "id": "portfolio_kpis",
+  "title": "Portfolio KPIs",
+  "table": "tables/portfolio_kpis.csv",
+  "script": "scripts/analysis/credit-risk/07_dashboard_summary.py",
+  "nature": "reported",
+  "scope": "portfolio",
+  "chart": "table cols=kpi,value,nature",
+  "deck": false,
+  "column_nature": {
+   "value": "reported"
+  },
+  "format": {
+   "value": "num"
+  },
+  "takeaway": "Five positions remain open and two are closed; the watchlist count is our judgement-based estimate.",
+  "section": "monitor",
+  "priority": 2
+ },
+ {
+  "id": "position_summary",
+  "title": "Position summary: CE change, coverage, cash, call and reason",
+  "table": "tables/position_summary.csv",
+  "script": "scripts/analysis/credit-risk/07_dashboard_summary.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=position,deal,cls,balance_held,ce_now,ce_change_6m,coverage_multiple,cash_last6m,call,watch_reason",
+  "deck": false,
+  "column_nature": {
+   "balance_held": "reported",
+   "ce_now": "reported",
+   "ce_change_6m": "reported",
+   "cash_last6m": "reported",
+   "coverage_multiple": "estimate",
+   "call": "estimate",
+   "watch_reason": "estimate"
+  },
+  "format": {
+   "balance_held": "usd",
+   "cash_last6m": "usd",
+   "ce_now": "pct",
+   "ce_6m_ago": "pct",
+   "ce_change_6m": "pct",
+   "coverage_multiple": "mult"
+  },
+  "takeaway": "One row per position with its call and the thresholds that drive it; the coverage multiple is the break-even multiple for notes and the half-cash multiple for residuals."
+ },
+ {
+  "id": "watchlist_pos2",
+  "title": "Triggers: current value vs threshold",
+  "table": "tables/watchlist_pos2.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "position:2",
+  "chart": "table cols=metric,current,threshold,unit,headroom,status,note",
+  "deck": false,
+  "column_nature": {
+   "current": "estimate",
+   "threshold": "estimate",
+   "headroom": "estimate",
+   "status": "estimate"
+  },
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num"
+  },
+  "takeaway": "Each named trigger shows its current value, our judgement threshold and how much headroom is left.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "watchlist_pos3",
+  "title": "Triggers: current value vs threshold",
+  "table": "tables/watchlist_pos3.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "table cols=metric,current,threshold,unit,headroom,status,note",
+  "deck": false,
+  "column_nature": {
+   "current": "estimate",
+   "threshold": "estimate",
+   "headroom": "estimate",
+   "status": "estimate"
+  },
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num"
+  },
+  "takeaway": "Each named trigger shows its current value, our judgement threshold and how much headroom is left.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "watchlist_pos4",
+  "title": "Triggers: current value vs threshold",
+  "table": "tables/watchlist_pos4.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "position:4",
+  "chart": "table cols=metric,current,threshold,unit,headroom,status,note",
+  "deck": false,
+  "column_nature": {
+   "current": "estimate",
+   "threshold": "estimate",
+   "headroom": "estimate",
+   "status": "estimate"
+  },
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num"
+  },
+  "takeaway": "Each named trigger shows its current value, our judgement threshold and how much headroom is left.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "watchlist_pos6",
+  "title": "Triggers: current value vs threshold",
+  "table": "tables/watchlist_pos6.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "position:6",
+  "chart": "table cols=metric,current,threshold,unit,headroom,status,note",
+  "deck": false,
+  "column_nature": {
+   "current": "estimate",
+   "threshold": "estimate",
+   "headroom": "estimate",
+   "status": "estimate"
+  },
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num"
+  },
+  "takeaway": "Each named trigger shows its current value, our judgement threshold and how much headroom is left.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "watchlist_pos7",
+  "title": "Triggers: current value vs threshold",
+  "table": "tables/watchlist_pos7.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "table cols=metric,current,threshold,unit,headroom,status,note",
+  "deck": false,
+  "column_nature": {
+   "current": "estimate",
+   "threshold": "estimate",
+   "headroom": "estimate",
+   "status": "estimate"
+  },
+  "format": {
+   "current": "num",
+   "threshold": "num",
+   "headroom": "num"
+  },
+  "takeaway": "Each named trigger shows its current value, our judgement threshold and how much headroom is left.",
+  "section": "position",
+  "priority": 2
+ },
+ {
+  "id": "threshold_sensitivity",
+  "title": "Residual calls vs half-cash threshold",
+  "table": "tables/threshold_sensitivity.csv",
+  "script": "scripts/analysis/credit-risk/06_watchlist.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=position,halfcash_threshold,halfcash_current,halfcash_status,call",
+  "deck": false,
+  "format": {
+   "halfcash_threshold": "mult",
+   "halfcash_current": "mult"
+  },
+  "takeaway": "Both residuals are shown at 1.0x, 1.1x and 1.2x half-cash thresholds: neither call changes across them."
+ },
+ {
+  "id": "what_would_change",
+  "title": "What would change our view: signals, thresholds, check dates, actions",
+  "table": "tables/what_would_change.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=position,primary,signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "Each open position has a dated, named test and a stated action if it trips; the 2025-1 margin test is the seasonal one.",
+  "section": "outlook",
+  "priority": 2,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "what_would_change_pos2",
+  "title": "What would change our view: 2025-1 E",
+  "table": "tables/what_would_change_pos2.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:2",
+  "chart": "table cols=signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "The dated tests that would change the call on 2025-1 E.",
+  "section": "position",
+  "priority": 1,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "what_would_change_pos3",
+  "title": "What would change our view: 2025-1 Residual",
+  "table": "tables/what_would_change_pos3.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "table cols=signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "The dated tests that would change the call on 2025-1 Residual.",
+  "section": "position",
+  "priority": 1,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "what_would_change_pos4",
+  "title": "What would change our view: 2024-5 C",
+  "table": "tables/what_would_change_pos4.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:4",
+  "chart": "table cols=signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "The dated tests that would change the call on 2024-5 C.",
+  "section": "position",
+  "priority": 1,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "what_would_change_pos6",
+  "title": "What would change our view: 2024-1 D",
+  "table": "tables/what_would_change_pos6.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:6",
+  "chart": "table cols=signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "The dated tests that would change the call on 2024-1 D.",
+  "section": "position",
+  "priority": 1,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "what_would_change_pos7",
+  "title": "What would change our view: 2024-1 Residual",
+  "table": "tables/what_would_change_pos7.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "table cols=signal,threshold,current,status,check_date,check_date_basis,action_if_trips",
+  "deck": false,
+  "takeaway": "The dated tests that would change the call on 2024-1 Residual.",
+  "section": "position",
+  "priority": 1,
+  "column_nature": {
+   "current": "reported",
+   "threshold": "estimate",
+   "check_date": "estimate",
+   "action_if_trips": "estimate"
+  }
+ },
+ {
+  "id": "headline_pos1",
+  "title": "Headline: 2025-1 A-3",
+  "table": "tables/headline_pos1.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "reported",
+  "scope": "position:1",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2025-1 A-3 in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos2",
+  "title": "Headline: 2025-1 E",
+  "table": "tables/headline_pos2.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:2",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2025-1 E in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos3",
+  "title": "Headline: 2025-1 Residual",
+  "table": "tables/headline_pos3.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:3",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2025-1 Residual in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos4",
+  "title": "Headline: 2024-5 C",
+  "table": "tables/headline_pos4.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:4",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2024-5 C in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos5",
+  "title": "Headline: 2024-2 B",
+  "table": "tables/headline_pos5.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "reported",
+  "scope": "position:5",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2024-2 B in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos6",
+  "title": "Headline: 2024-1 D",
+  "table": "tables/headline_pos6.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:6",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2024-1 D in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_pos7",
+  "title": "Headline: 2024-1 Residual",
+  "table": "tables/headline_pos7.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "position:7",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Call and reason for 2024-1 Residual in one line.",
+  "section": "position",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "monitor_headline",
+  "title": "Monitor headline",
+  "table": "tables/monitor_headline.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "One position needs action; the rest are on Watch, Stable or Repaid.",
+  "section": "monitor",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "monitor_positions",
+  "title": "Positions: call, size, cushion, cash, top trigger",
+  "table": "tables/monitor_positions.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "portfolio",
+  "chart": "table cols=call,position,balance_or_share,cushion_estimate,cash_last_6m,top_trigger",
+  "deck": false,
+  "takeaway": "Calls are ordered from most to least urgent, with the trigger closest to its line shown for each.",
+  "section": "monitor",
+  "priority": 1,
+  "column_nature": {
+   "balance_or_share": "reported",
+   "cash_last_6m": "reported",
+   "cushion_estimate": "estimate",
+   "call": "estimate"
+  },
+  "format": {
+   "cash_last_6m": "usd"
+  }
+ },
+ {
+  "id": "headline_deal_2025-1",
+  "title": "Headline: deal 2025-1",
+  "table": "tables/headline_deal_2025-1.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "deal:2025-1",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Where 2025-1 stands on OC and structural protection.",
+  "section": "deal",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_deal_2024-5",
+  "title": "Headline: deal 2024-5",
+  "table": "tables/headline_deal_2024-5.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "deal:2024-5",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Where 2024-5 stands on OC and structural protection.",
+  "section": "deal",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_deal_2024-2",
+  "title": "Headline: deal 2024-2",
+  "table": "tables/headline_deal_2024-2.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "deal:2024-2",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Where 2024-2 stands on OC and structural protection.",
+  "section": "deal",
+  "priority": 1,
+  "headline": true
+ },
+ {
+  "id": "headline_deal_2024-1",
+  "title": "Headline: deal 2024-1",
+  "table": "tables/headline_deal_2024-1.csv",
+  "script": "scripts/analysis/credit-risk/08_view_tables.py",
+  "nature": "estimate",
+  "scope": "deal:2024-1",
+  "chart": "text col=headline",
+  "deck": false,
+  "takeaway": "Where 2024-1 stands on OC and structural protection.",
+  "section": "deal",
+  "priority": 1,
+  "headline": true
+ }
+]

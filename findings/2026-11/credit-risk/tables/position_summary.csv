@@ -1,0 +1,8 @@
+position,deal,cls,status,balance_held,ce_now,ce_6m_ago,ce_change_6m,coverage_multiple,coverage_basis,cash_last6m,call,watch_flag,watch_reason
+1,2025-1,Class A-3,Repaid (closed),0.0,,,,,,15905407.853080846,closed,False,repaid in full
+2,2025-1,Class E,Outstanding,20000000.0,0.13898429468051654,0.1353785625432475,0.00360573213726903,1.213937398241584,break-even multiple (estimate),748000.0,watch,True,Break-even multiple vs cashflow downside (threshold = downside lifetime CNL / base) (near)
+3,2025-1,Residual,Residual (equity),,,,,1.0950785249013952,half-cash break-even multiple (estimate),26799075.529999997,watch,True,Residual half-cash break-even multiple (near); Residual downside remaining cash as % of base (near)
+4,2024-5,Class C,Outstanding,40000000.0,0.6801103609130548,0.5694403571724832,0.11067000374057157,1.7229674469923626,break-even multiple (estimate),927999.9999999999,hold,False,no trigger near
+5,2024-2,Class B,Repaid (closed),0.0,,,,,,0.0,closed,False,repaid in full
+6,2024-1,Class D,Outstanding,25000000.0,0.3892436025679982,0.334890966222073,0.05435263634592524,1.184297372180497,break-even multiple (estimate),730000.0,watch,True,Hard-CE proxy multiple vs typical for rating at issuance (judgement) (breached)
+7,2024-1,Residual,Residual (equity),,,,,0.988307268957612,half-cash break-even multiple (estimate),1273027.51,reduce candidate,True,Residual half-cash break-even multiple (breached); Residual downside remaining cash as % of base (breached); Consecutive months OC below target (near); Excess spread minus annualized net loss rate (below 0 = losses outrun excess spread; JUDGEMENT: breach on TRAILING-3-MONTH margin below zero) (breached)

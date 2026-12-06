@@ -1,0 +1,5 @@
+deal,months_seasoned,cnl_now,cnl_6m_ago,cnl_pts_added_6m,annexa_median_now,cnl_vs_annexa_median_ratio,annexa_median_pts_added_same_span,n_annexa_pairs,excess_pts_vs_annexa
+2024-1,34,0.1953,0.1612,0.0341,0.1456,1.34135,0.0201,28,0.014
+2024-2,31,0.1735,0.142,0.0315,0.1392,1.24641,0.0237,29,0.0078
+2024-5,26,0.1157,0.0861,0.0296,0.12665,0.913541,0.03085,32,-0.00125
+2025-1,22,0.0931,0.0626,0.0305,0.10835,0.859252,0.0325,34,-0.002

@@ -1,0 +1,5 @@
+deal,positions,note
+2025-1,"1 (A-3, repaid), 2 (E), 3 (Residual)",E and residual both sit behind the same pool; residual is first-loss economics
+2024-1,"6 (D), 7 (Residual)",D and residual share the pool; residual cash is zero while OC is below target
+2024-5,4 (C),single position
+2024-2,"5 (B, repaid)",closed

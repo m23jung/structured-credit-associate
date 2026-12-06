@@ -1,0 +1,4 @@
+position_id,position,signal,threshold,current,status,check_date,check_date_basis,action_if_trips,primary
+7,7 · 2024-1 Residual,Loss multiple at which 2024-1 residual cash halves,below 1.10x,0.99x,breached,2026-12-15,next distribution (projected),Already breached: Warning stays,False
+7,7 · 2024-1 Residual,2024-1 months in a row with OC (overcollateralization) below target,3 months in a row,2 months,near,2026-12-15,next distribution (projected),At 3 months the trigger breaches: Warning stays and residual cash stays cut off,False
+7,7 · 2024-1 Residual,Keep test: 2024-1 trailing-3m margin above zero AND OC at target,margin above 0.0 pts and OC gap at or above $0,margin -6.8 pts; OC gap -$0.5m,not met,2026-12-15,next distribution (projected),Both met: withdraw the Warning on 2024-1 Residual,True
