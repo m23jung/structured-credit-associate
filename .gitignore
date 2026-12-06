@@ -8,7 +8,8 @@ app/frontend/dist/
 .claude/settings.local.json
 
 # raw SEC filings: re-download with scripts/download_edgar.py (needs your SEC user agent)
-data/raw/
+data/raw/*
+!data/raw/manifest.csv
 
 # interview prep and the case brief (kept local)
 private/
