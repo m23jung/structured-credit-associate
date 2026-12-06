@@ -655,3 +655,8 @@ the margin in pts.
   data_note.md/.pdf rewritten (was stale: pre-calibration method, "no other external data", lag $1.2m vs current $1.1m).
 - New script scripts/deck/build_notes_pdf.py (markdown → Letter PDF, source tags stripped); print_pdf.mjs honours CSS @page size.
 - Superseded files still in drafts/: deck.md, deck.pptx (old pipeline).
+
+## Step 42: repo cleanup and first push (2026-12-06)
+- Deleted: app screenshots, old deck charts, deck.md/deck.pptx and their builders (build_deck.py, deck_charts.mjs), HTML build files, caches.
+- Moved to private/ (git-ignored): case brief .docx, interview_brief.md/.pdf, talk_track.md. Also ignored: data/raw (re-downloadable), screenshots.
+- Docs updated to the PDF deck path. Pushed to a private GitHub repo (main).
