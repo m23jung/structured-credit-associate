@@ -62,13 +62,19 @@ def fmt(v, kind):
     return s if kind in ("mon", "str") else s.replace("-", "−")
 
 
+def _r1(v):
+    """Fraction -> percent to 1 dp, half-up on the stored decimal (0.0885 -> 8.9, not float's 8.8)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return (Decimal(str(float(v))) * 100).quantize(Decimal("0.1"), ROUND_HALF_UP)
+
+
 def _fmt(v, kind):
     if v is None or (isinstance(v, float) and pd.isna(v)) or (isinstance(v, str) and v == ""):
         return "–"
     if kind == "pct":
-        return f"{float(v) * 100:.1f}%"
+        return f"{_r1(v)}%"
     if kind == "pts":
-        return f"{float(v) * 100:+.1f} pts"
+        return f"{_r1(v):+} pts"
     if kind == "usd":
         m = float(v) / 1e6
         return f"−${abs(m):.1f}m" if m < -0.05 else f"${abs(m):.1f}m"

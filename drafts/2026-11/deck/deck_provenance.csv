@@ -73,7 +73,7 @@ slide,table,column,row,value,shown
 2,findings/2026-11/collateral/tables/rank_move_summary.csv,hist_pctile_now,deal=2024-1;metric=cnl_ratio,0.75,75th
 2,findings/2026-11/collateral/tables/rank_move_summary.csv,hist_pctile_6m_ago,deal=2024-1;metric=cnl_ratio,0.655172,66th
 2,findings/2026-11/collateral/tables/deal_metrics_by_age.csv,value,deal=2024-2;metric=cnl_ratio,series,chart
-2,findings/2026-11/collateral/tables/deal_metrics_by_age.csv,value,deal=2024-2;metric=cnl_ratio;months_seasoned=31,0.1735,17.3%
+2,findings/2026-11/collateral/tables/deal_metrics_by_age.csv,value,deal=2024-2;metric=cnl_ratio;months_seasoned=31,0.1735,17.4%
 2,findings/2026-11/collateral/tables/rank_move_summary.csv,hist_pctile_now,deal=2024-2;metric=cnl_ratio,0.655172,66th
 2,findings/2026-11/collateral/tables/rank_move_summary.csv,hist_pctile_6m_ago,deal=2024-2;metric=cnl_ratio,0.612903,61st
 2,findings/2026-11/collateral/tables/deal_metrics_by_age.csv,value,deal=2024-5;metric=cnl_ratio,series,chart
@@ -148,7 +148,7 @@ slide,table,column,row,value,shown
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2025-1,metric_key=cutoff_proprietary_score,257.0,257
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-1,metric_key=cutoff_new_pct,0.0202,2.0%
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-2,metric_key=cutoff_new_pct,0.0241,2.4%
-3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-5,metric_key=cutoff_new_pct,0.0885,8.8%
+3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-5,metric_key=cutoff_new_pct,0.0885,8.9%
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2025-1,metric_key=cutoff_new_pct,0.1118,11.2%
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-1,metric_key=cutoff_term_73plus_pct,0.4773,47.7%
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2024-2,metric_key=cutoff_term_73plus_pct,0.4977,49.8%
@@ -156,7 +156,7 @@ slide,table,column,row,value,shown
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,2025-1,metric_key=cutoff_term_73plus_pct,0.5885,58.9%
 3,findings/2026-11/collateral/tables/why_deals_differ_table.csv,months_seasoned,metric_key=cnl_ratio,22,22
 3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_ratio_gap,pair=2024-1 vs 2025-1;basis=same_age,0.0305,(chart/logic)
-3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_ratio_gap,pair=2024-1 vs 2025-1;basis=same_age,0.0305,+3.0 pts
+3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_ratio_gap,pair=2024-1 vs 2025-1;basis=same_age,0.0305,+3.1 pts
 3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_gap_from_gross_loss,pair=2024-1 vs 2025-1;basis=same_age,0.0205664,(chart/logic)
 3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_gap_from_gross_loss,pair=2024-1 vs 2025-1;basis=same_age,0.0205664,+2.1 pts
 3,findings/2026-11/collateral/tables/pair_gap_attribution.csv,cnl_gap_from_recovery,pair=2024-1 vs 2025-1;basis=same_age,0.00995146,(chart/logic)
